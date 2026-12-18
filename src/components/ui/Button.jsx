@@ -1,12 +1,11 @@
+// Buttons: 10px radius, colour-only hover, a tiny scale on press. No glow, no lift.
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold ' +
-  'transition-all duration-300 ease-out active:scale-[0.98] whitespace-nowrap';
+  'inline-flex h-12 items-center justify-center gap-2 rounded-[10px] px-5 text-sm font-semibold whitespace-nowrap ' +
+  'transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-out-soft)] active:scale-[0.98]';
 
 const variants = {
-  primary:
-    'bg-accent text-paper glow-accent hover:brightness-110 hover:-translate-y-px hover:shadow-[0_14px_34px_-12px_rgb(74_93_35/0.6),0_2px_6px_-2px_rgb(43_35_29/0.18)]',
-  outline:
-    'border border-ink/15 text-ink hover:border-ink/40 hover:bg-white/60 backdrop-blur-sm',
+  primary: 'bg-accent text-paper hover:bg-accent-strong',
+  outline: 'border border-ink/15 bg-paper text-ink hover:border-ink/30 hover:bg-oat',
 };
 
 export default function Button({ as: Tag = 'a', variant = 'primary', className = '', children, ...props }) {

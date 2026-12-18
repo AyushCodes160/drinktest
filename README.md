@@ -15,7 +15,16 @@ npm run build    # production build in dist/
 - **Bottle:** `src/three/BottleStory.jsx` (silhouette, soft-touch material, collar, ridged cap, wordmark texture drawn at runtime); lighting in `src/three/Studio.jsx`
 - **Cream vortex:** `src/three/CreamVortex.jsx` (ribbon paths and the cream shader)
 - **Scroll story:** sections marked `data-story="0..3"` are the waypoints. `BOTTLE_BEATS` (twist, pop, ribbon, widen, retract, drop, shut, settle), the camera path, the bottle's turn and per-device `LAYOUTS` live in `src/three/story.js`. On phones/tablets the bottle docks into the page's open gaps (`data-stage`); on desktop it lands beside the pre-order card.
-- **Pre-order form:** replace `submitPreorder()` in `src/components/FinalCTA.jsx` with your checkout or email provider
+- **Pre-orders:** see [Pre-orders](#pre-orders) below
+
+## Pre-orders
+
+The form in `src/components/FinalCTA.jsx` posts to `api/preorder.js`, which reserves a pack per email (no payment). Re-submitting the same email switches the pack. Packs and prices come from `PREORDER` in `src/config.js`.
+
+- **Local dev:** `npm run dev` serves the API too. Without `DATABASE_URL`, reservations go to `.preorders.local.json` (git-ignored).
+- **Database:** add Neon Postgres to the Vercel project (Storage → Neon); it sets `DATABASE_URL`. The `preorders` table is created on first request. View or export it in the Neon console.
+- **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `ALXR <hello@yourdomain.com>`, on a domain verified in Resend). One email per address, on first reservation.
+- To use these locally, run `vercel env pull .env.local`.
 
 ## Before launch
 - Testimonials in `config.js` are placeholders; replace them with real, attributable reviews.

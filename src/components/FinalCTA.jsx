@@ -1,27 +1,30 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Loader2, ShieldCheck, Truck } from 'lucide-react';
 import { PREORDER } from '../config';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: PREORDER.currency });
 
-// Replace with a real call to your checkout or email provider (Shopify, Stripe, Resend, etc.).
+// Saves the reservation via api/preorder.js (no payment is taken).
 async function submitPreorder(order) {
-  await new Promise((r) => setTimeout(r, 900));
-  return { ok: true, order };
+  const res = await fetch('/api/preorder', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(order),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  return data;
 }
 
 export default function FinalCTA() {
   const [pack, setPack] = useState(PREORDER.packs[0].id);
   const [email, setEmail] = useState('');
+  const [company, setCompany] = useState(''); // honeypot, left empty by real visitors
+  const [updated, setUpdated] = useState(false);
   const [state, setState] = useState('idle'); // idle | loading | success | error
   const [error, setError] = useState('');
-  const sectionRef = useRef(null);
-
-  // The box grows to full size as it scrolls into view.
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start end', 'center center'] });
-  const scale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
 
   const selected = PREORDER.packs.find((p) => p.id === pack);
   const total = selected.price * (1 - PREORDER.discount);
@@ -35,29 +38,28 @@ export default function FinalCTA() {
     }
     setState('loading');
     try {
-      await submitPreorder({ email: email.trim(), pack });
+      const result = await submitPreorder({ email: email.trim(), pack, company });
+      setUpdated(result.status === 'updated');
       setState('success');
-    } catch {
+    } catch (err) {
       setState('error');
-      setError('Something went wrong. Please try again.');
+      setError(err.message);
     }
   }
 
   return (
-    <section ref={sectionRef} id="waitlist" data-story="3" className="relative scroll-mt-20 overflow-hidden px-5 py-24 md:px-8 md:py-32">
-      {/* Full-width launch gradient, kept low so the bottle and copy stay readable over it */}
-      <div aria-hidden="true" className="absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_30%_50%,rgb(212_163_115/0.18),transparent_55%),radial-gradient(ellipse_at_80%_60%,rgb(74_93_35/0.08),transparent_55%)]" />
-
+    <section id="waitlist" data-story="3" className="relative scroll-mt-20 overflow-hidden px-5 py-24 md:px-8 md:py-32">
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
         <motion.div
-          style={{ scale }}
-          className="glass relative overflow-hidden rounded-[32px] p-6 shadow-[0_30px_80px_-30px_rgb(92_64_40/0.28)] sm:p-8 md:p-10"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className="panel relative rounded-[20px] p-6 sm:p-8 md:p-10"
         >
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-caramel via-accent to-caramel" />
-
-          <p className="text-xs font-bold tracking-[0.25em] text-accent uppercase">First batch · Limited run</p>
-          <h2 className="font-wide text-legible mt-3 text-4xl leading-[1] font-extrabold tracking-[-0.03em] uppercase sm:text-5xl">Pre-order now.</h2>
-          <p className="mt-4 max-w-md text-ink/70">
+          <p className="text-sm font-medium text-muted">First batch, limited run</p>
+          <h2 className="font-wide text-legible mt-3 text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-5xl">Reserve the first batch</h2>
+          <p className="mt-4 max-w-md text-muted">
             The first batch ships at launch. Reserve a case today and get 20% off your first order.
           </p>
 
@@ -67,47 +69,48 @@ export default function FinalCTA() {
                 key="done"
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="mt-8 flex items-start gap-3 rounded-2xl border border-accent/30 bg-accent/10 p-5"
+                className="mt-8 flex items-start gap-3 rounded-xl border border-line bg-oat p-5"
                 role="status"
               >
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-accent text-paper"><Check size={15} strokeWidth={3} /></span>
                 <span>
-                  <span className="block font-semibold">You're on the list.</span>
-                  <span className="mt-1 block text-sm text-ink/70">
-                    We've reserved a {selected.label} for {email.trim()}. Your 20% code arrives before launch.
+                  <span className="block font-semibold">{updated ? 'Reservation updated.' : "You're on the list."}</span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {updated ? "We've switched" : "We've reserved"} a {selected.label} for {email.trim()}. Nothing is charged now;
+                    your 20% code arrives before launch.
                   </span>
                 </span>
               </motion.div>
             ) : (
               <motion.form key="form" exit={{ opacity: 0, scale: 0.98 }} onSubmit={onSubmit} noValidate className="mt-8">
                 <fieldset>
-                  <legend className="mb-3 text-sm font-medium text-ink/80">Choose your pack</legend>
+                  <legend className="mb-3 text-sm font-medium">Choose your pack</legend>
                   <div className="grid grid-cols-2 gap-3">
                     {PREORDER.packs.map((p) => (
                       <label
                         key={p.id}
-                        className={`relative cursor-pointer rounded-2xl border p-4 transition-colors ${
-                          pack === p.id ? 'border-accent bg-accent/10' : 'border-ink/10 bg-white/50 hover:border-ink/25'
+                        className={`relative cursor-pointer rounded-xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent ${
+                          pack === p.id ? 'border-ink bg-paper' : 'border-line bg-paper/60 hover:border-ink/30'
                         }`}
                       >
                         <input type="radio" name="pack" value={p.id} checked={pack === p.id} onChange={() => setPack(p.id)} className="sr-only" />
-                        {p.tag && (
-                          <span className="absolute -top-2.5 right-3 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-paper">{p.tag}</span>
-                        )}
-                        <span className="block font-semibold">{p.label}</span>
-                        <span className="block text-xs text-ink/55">{p.detail}</span>
+                        <span className="flex items-baseline justify-between gap-2">
+                          <span className="font-semibold">{p.label}</span>
+                          {p.tag && <span className="text-xs font-medium text-accent">{p.tag}</span>}
+                        </span>
+                        <span className="block text-xs text-muted">{p.detail}</span>
                         <span className="mt-2 block text-sm">
-                          <span className="font-bold">{money.format(p.price * (1 - PREORDER.discount))}</span>{' '}
-                          <span className="text-ink/40 line-through">{money.format(p.price)}</span>
+                          <span className="font-semibold tabular-nums">{money.format(p.price * (1 - PREORDER.discount))}</span>{' '}
+                          <span className="text-muted line-through tabular-nums">{money.format(p.price)}</span>
                         </span>
                       </label>
                     ))}
                   </div>
                 </fieldset>
 
-                <div className="mt-6 flex items-center justify-between border-t border-line pt-5 text-sm">
-                  <span className="text-ink/70">Early-bird total <span className="text-accent">(−20%)</span></span>
-                  <span className="text-xl font-bold tabular-nums">{money.format(total)}</span>
+                <div className="label-rule mt-6 flex items-center justify-between pt-4 text-sm">
+                  <span className="text-muted">Early-bird total, 20% off</span>
+                  <span className="font-wide text-xl font-semibold tabular-nums">{money.format(total)}</span>
                 </div>
 
                 <div className="mt-5 flex flex-col gap-2 sm:flex-row">
@@ -121,24 +124,29 @@ export default function FinalCTA() {
                     onChange={(e) => { setEmail(e.target.value); if (state === 'error') setState('idle'); }}
                     aria-invalid={state === 'error'}
                     aria-describedby={state === 'error' ? 'email-error' : undefined}
-                    className="min-w-0 flex-1 rounded-full border border-ink/10 bg-white/80 px-5 py-3.5 text-ink placeholder:text-ink/40 focus:border-accent focus:outline-none"
+                    className="h-12 min-w-0 flex-1 rounded-[10px] border border-ink/15 bg-paper px-4 text-ink transition-colors placeholder:text-ink/40 focus:border-ink/40"
                   />
                   <button
                     type="submit"
                     disabled={state === 'loading'}
-                    className="glow-accent inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-paper transition hover:brightness-110 disabled:opacity-70"
+                    className="inline-flex h-12 items-center justify-center gap-2 rounded-[10px] bg-accent px-5 text-sm font-semibold text-paper transition-[background-color,transform] duration-150 hover:bg-accent-strong active:scale-[0.98] disabled:opacity-70"
                   >
-                    {state === 'loading' ? <Loader2 size={16} className="animate-spin" /> : <>Pre-order now <ArrowRight size={16} strokeWidth={2.5} /></>}
+                    {state === 'loading' ? <Loader2 size={16} className="animate-spin" aria-label="Saving" /> : <>Pre-order <ArrowRight size={16} strokeWidth={2} /></>}
                   </button>
                 </div>
-                <p id="email-error" className="mt-3 min-h-5 text-sm font-semibold text-accent-2" role="alert">
+                <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label htmlFor="company">Company</label>
+                  <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
+                </div>
+                <p id="email-error" className="mt-3 min-h-5 text-sm font-medium text-danger" role="alert">
                   {state === 'error' ? error : ''}
                 </p>
+                <p className="-mt-1 text-xs text-ink/50">No payment now. We only use your email for this pre-order and launch news.</p>
               </motion.form>
             )}
           </AnimatePresence>
 
-          <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink/55">
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
             <li className="flex items-center gap-1.5"><Truck size={14} /> Ships at launch</li>
             <li className="flex items-center gap-1.5"><ShieldCheck size={14} /> Cancel anytime before shipping</li>
           </ul>

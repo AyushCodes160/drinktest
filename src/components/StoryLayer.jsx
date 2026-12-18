@@ -7,7 +7,7 @@ import SceneLoader from './SceneLoader';
 // three.js + R3F load in their own chunk after first paint.
 const StoryScene = lazy(() => import('../three/StoryScene'));
 
-// Everything that lives *behind* the page: an ambient mesh-gradient backdrop and the fixed 3D canvas.
+// Everything that lives *behind* the page: the paper backdrop and the fixed 3D canvas.
 // Both sit below the content (negative z-index) and ignore the pointer entirely, so they
 // can never block clicks, taps or text selection.
 export default function StoryLayer() {
@@ -38,14 +38,8 @@ export default function StoryLayer() {
     <>
     <SceneLoader visible={!ready} progress={progress} />
     <div aria-hidden="true" className="pointer-events-none">
-      {/* Ambient mesh gradient: large soft blobs of oat, faint matcha and caramel drifting
-          slowly on warm paper (pure CSS, so it costs almost nothing). */}
-      <div className="mesh fixed inset-0 -z-20 overflow-hidden bg-paper">
-        <span className="mesh-a" />
-        <span className="mesh-b" />
-        <span className="mesh-c" />
-        <span className="mesh-d" />
-      </div>
+      {/* Plain warm paper behind everything; the bottle is the only thing that carries colour. */}
+      <div className="fixed inset-0 -z-20 bg-paper" />
 
       {/* Sized to the large viewport so mobile address-bar show/hide never resizes the canvas.
           On phones and tablets the scene places the bottle inside the page's open gaps

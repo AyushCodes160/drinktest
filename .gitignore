@@ -25,3 +25,7 @@ dist-ssr
 
 vite.log
 .vercel
+
+# Local pre-order reservations (dev fallback)
+.preorders.local.json
+.env*

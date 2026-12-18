@@ -1,37 +1,24 @@
 // Central place for brand copy and imagery — swap these to rebrand the page.
 
 export const BRAND = 'ALXR';
-export const TAGLINE = ['Total Sustenance.', 'Pure Velocity.'];
-export const DESCRIPTOR = 'All-In-One Liquid Nutrition';
+export const TAGLINE = ['Total sustenance.', 'Pure velocity.'];
+export const DESCRIPTOR = 'All-in-one liquid nutrition';
 
-// Unsplash photo IDs (images.unsplash.com/photo-<id>). source.unsplash.com was retired,
-// so we reference specific photos and let Unsplash's CDN resize them.
-export const PHOTOS = {
-  ingredients: '1502741338009-cac2772e18bc', // blueberries, dark and moody
-  strength: '1517836357463-d25dfeac3438', // barbell deadlift, dark gym
-  sprint: '1461896836934-ffe607ba8211', // sprinter in starting blocks
-};
-
-export function unsplash(id, width = 1600) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${width}&q=80`;
-}
-
-export function unsplashSrcSet(id, widths = [640, 1024, 1600, 2400]) {
-  return widths.map((w) => `${unsplash(id, w)} ${w}w`).join(', ');
-}
+// Reviews stay hidden until there are real, attributable ones (the current set is placeholder).
+export const SHOW_REVIEWS = false;
 
 export const NAV_LINKS = [
   { label: 'Nutrition', href: '#nutrition' },
   { label: 'Ingredients', href: '#ingredients' },
-  { label: 'Reviews', href: '#reviews' },
+  ...(SHOW_REVIEWS ? [{ label: 'Reviews', href: '#reviews' }] : []),
 ];
 
 export const INGREDIENTS = [
-  { name: 'Microfiltered milk protein isolate', amount: '35g', note: 'Cold-filtered whey and micellar casein: fast and slow amino acids in one pour.' },
-  { name: 'Gluten-free oats & isomaltulose', amount: '34g', note: 'Low-glycemic carbohydrates that release slowly. Zero refined sugar.' },
-  { name: 'MCT & high-oleic sunflower oil', amount: '16g', note: 'Clean fats for steady energy and fat-soluble vitamin uptake.' },
-  { name: 'Digestive enzyme blend', amount: '250mg', note: 'Protease, lactase and amylase so every gram is easy to digest.' },
-  { name: 'Prebiotic fiber (acacia & inulin)', amount: '9g', note: 'Feeds the gut microbiome and keeps you full for hours.' },
+  { name: 'Microfiltered milk protein isolate', amount: '35 g', note: 'Cold-filtered whey and micellar casein: fast and slow amino acids in one pour.' },
+  { name: 'Gluten-free oats & isomaltulose', amount: '34 g', note: 'Low-glycemic carbohydrates that release slowly. Zero refined sugar.' },
+  { name: 'MCT & high-oleic sunflower oil', amount: '16 g', note: 'Clean fats for steady energy and fat-soluble vitamin uptake.' },
+  { name: 'Digestive enzyme blend', amount: '250 mg', note: 'Protease, lactase and amylase so every gram is easy to digest.' },
+  { name: 'Prebiotic fibre (acacia & inulin)', amount: '9 g', note: 'Feeds the gut microbiome and keeps you full for hours.' },
   { name: '26 bioavailable micronutrients', amount: '100%', note: 'Methylated B12 and folate, magnesium bisglycinate, D3 + K2 and more.' },
 ];
 

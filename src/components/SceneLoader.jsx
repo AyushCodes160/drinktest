@@ -45,7 +45,7 @@ export default function SceneLoader({ visible, progress }) {
             <motion.div
               animate={reduce ? undefined : { opacity: [0.55, 1, 0.55], scale: [0.98, 1, 0.98] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="font-wide flex items-center gap-3 text-2xl font-extrabold tracking-[0.3em] text-ink"
+              className="font-wide flex items-center gap-3 text-2xl font-semibold tracking-[0.08em] text-ink"
             >
               <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
                 <path d="M9 24 L16 8 L23 24" fill="none" stroke="var(--color-accent)" strokeWidth="3.2" strokeLinejoin="round" />
@@ -54,9 +54,9 @@ export default function SceneLoader({ visible, progress }) {
               {BRAND}
             </motion.div>
             <div className="h-px w-48 overflow-hidden bg-ink/10">
-              <div className="h-full bg-gradient-to-r from-caramel to-accent transition-[width] duration-150" style={{ width: `${shown}%` }} />
+              <div className="h-full origin-left bg-accent" style={{ transform: `scaleX(${shown / 100})` }} />
             </div>
-            <span className="font-wide text-xs tracking-[0.3em] text-muted tabular-nums">{String(Math.round(shown)).padStart(3, '0')}</span>
+            <span className="text-xs text-muted tabular-nums">{Math.round(shown)}%</span>
           </div>
         </motion.div>
       )}
