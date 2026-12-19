@@ -141,7 +141,11 @@ export default function FinalCTA() {
                 <p id="email-error" className="mt-3 min-h-5 text-sm font-medium text-danger" role="alert">
                   {state === 'error' ? error : ''}
                 </p>
-                <p className="-mt-1 text-xs text-ink/50">No payment now. We only use your email for this pre-order and launch news.</p>
+                <p className="-mt-1 text-xs text-ink/50">
+                  No payment now. We only use your email for this pre-order and launch news.{' '}
+                  <a href="/privacy" className="underline underline-offset-2 hover:text-ink">Privacy</a> ·{' '}
+                  <a href="/terms" className="underline underline-offset-2 hover:text-ink">Terms</a>
+                </p>
               </motion.form>
             )}
           </AnimatePresence>

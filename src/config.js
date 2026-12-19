@@ -42,3 +42,16 @@ export const PREORDER = {
     { id: '24', label: '24-pack', detail: '24 × 500 mL', price: 108, tag: 'Best value' },
   ],
 };
+
+// Company details for the privacy policy, terms and footer. Fill these in before launch:
+// while any are empty, the legal pages show a "Draft" banner and the blanks are highlighted.
+export const LEGAL = {
+  companyName: '', // registered legal name, e.g. "Example Foods Private Limited"
+  address: '', // registered office address
+  city: '', // city whose courts handle disputes, e.g. "Bengaluru"
+  contactEmail: '', // public support/privacy inbox
+  grievanceOfficer: '', // name of the person handling privacy requests (DPDP Act)
+  fssaiLicence: '', // FSSAI licence or registration number
+  deliveryArea: '', // e.g. "Delhi NCR" or "across India"
+  updated: '19 December 2026',
+};

@@ -23,12 +23,16 @@ The form in `src/components/FinalCTA.jsx` posts to `api/preorder.js`, which rese
 
 - **Local dev:** `npm run dev` serves the API too. Without `DATABASE_URL`, reservations go to `.preorders.local.json` (git-ignored).
 - **Database:** add Neon Postgres to the Vercel project (Storage → Neon); it sets `DATABASE_URL`. The `preorders` table is created on first request. View or export it in the Neon console.
+- **Bot protection:** Vercel BotID (`botid`) checks every submission invisibly: `initBotId` in `src/main.jsx`, `checkBotId` in `api/preorder.js`. It always passes in local dev, and `curl` against the deployed API is treated as a bot.
 - **Pre-order alerts:** set `RESEND_API_KEY` and `PREORDER_NOTIFY_EMAIL` (the brand inbox). That inbox gets an email for every new or changed pre-order, with Reply-To set to the customer. Until a domain is verified in Resend, `PREORDER_NOTIFY_EMAIL` must be the email the Resend account was created with. Without a database, these emails are the only record of pre-orders.
 - **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `ALXR <hello@yourdomain.com>`, on a domain verified in Resend). One email per address, on first reservation.
 - To use these locally, run `vercel env pull .env.local`.
 
 ## Before launch
-- Testimonials in `config.js` are placeholders; replace them with real, attributable reviews.
+- Fill in `LEGAL` in `src/config.js` (company name, address, FSSAI number, contact, grievance officer, delivery area). Until then `/privacy` and `/terms` show a Draft banner with the blanks highlighted. Have the text reviewed.
+- Testimonials in `config.js` are placeholders and the section is hidden (`SHOW_REVIEWS`); replace them with real, attributable reviews before turning it on.
+- The share image is `public/og.jpg` (1200×630); the link-preview tags in `index.html` point at drinktest.vercel.app, so update them if the domain changes.
+- In the Vercel dashboard, enable **Analytics** for the project so visit stats start recording.
 - Nutrition numbers and claims are sample copy; have them checked against your actual formula and label rules.
 
 ## Deploy

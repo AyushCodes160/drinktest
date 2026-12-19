@@ -3,9 +3,9 @@ import { Menu, X } from 'lucide-react';
 import Button from './ui/Button';
 import { BRAND, NAV_LINKS } from '../config';
 
-export function Logo() {
+export function Logo({ href = '#top' }) {
   return (
-    <a href="#top" className="font-wide flex items-center gap-2 text-lg font-semibold tracking-[0.08em] text-ink">
+    <a href={href} className="font-wide flex items-center gap-2 text-lg font-semibold tracking-[0.08em] text-ink">
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
         <path d="M9 24 L16 8 L23 24" fill="none" stroke="var(--color-accent)" strokeWidth="3.2" strokeLinejoin="round" />
         <path d="M12.2 18.5h7.6" stroke="var(--color-ink)" strokeWidth="2.4" />

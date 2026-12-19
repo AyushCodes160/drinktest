@@ -1,7 +1,11 @@
 import { Logo } from './Navbar';
-import { BRAND, NAV_LINKS } from '../config';
+import { BRAND, LEGAL, NAV_LINKS } from '../config';
 
-const legal = ['Privacy', 'Terms', 'Contact'];
+const legal = [
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'Terms', href: '/terms' },
+  ...(LEGAL.contactEmail ? [{ label: 'Contact', href: `mailto:${LEGAL.contactEmail}` }] : []),
+];
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
@@ -13,7 +17,7 @@ export default function Footer() {
           <p className="mt-3 max-w-xs text-sm text-muted">A complete meal in one bottle</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted">
-          {[...NAV_LINKS, ...legal.map((l) => ({ label: l, href: '#' }))].map((l) => (
+          {[...NAV_LINKS, ...legal].map((l) => (
             <a key={l.label} href={l.href} className="transition-colors hover:text-ink">{l.label}</a>
           ))}
         </nav>

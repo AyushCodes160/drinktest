@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import StoryLayer from './components/StoryLayer';
@@ -34,6 +35,7 @@ export default function App() {
         <FinalCTA />
       </main>
       <Footer />
+      <Analytics />
     </MotionConfig>
   );
 }

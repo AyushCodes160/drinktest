@@ -13,6 +13,7 @@
 //
 // On Vercel, at least one of DATABASE_URL or PREORDER_NOTIFY_EMAIL must be set. With no database,
 // the notification email is the only record, so a failed send is reported to the visitor as an error.
+import { checkBotId } from 'botid/server';
 import { BRAND, PREORDER } from '../src/config.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -22,6 +23,16 @@ const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 export async function POST(request) {
+  // Vercel BotID: the page (src/main.jsx) attaches a challenge to this request. Bots are
+  // stopped before anything is saved or emailed. If the check itself errors, let the
+  // request through rather than lose a real customer; the honeypot still applies.
+  try {
+    const { isBot } = await checkBotId({ advancedOptions: { headers: Object.fromEntries(request.headers) } });
+    if (isBot) return json({ error: 'Please try again from your browser.' }, 403);
+  } catch (err) {
+    console.error('preorder: bot check failed', err);
+  }
+
   let input;
   try {
     const text = await request.text();

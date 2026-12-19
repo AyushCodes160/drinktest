@@ -69,7 +69,7 @@ export default function StoryScene({ tier = 'desktop', reducedMotion = false, on
         <EffectComposer multisampling={0}>
           {/* Threshold above 1: only the cream ribbon's wet highlights (rendered brighter than
               white) get a soft sheen; the matte bottle never blooms. */}
-          <Bloom mipmapBlur luminanceThreshold={1.0} luminanceSmoothing={0.15} intensity={0.35} radius={0.7} />
+          <Bloom mipmapBlur luminanceThreshold={1.3} luminanceSmoothing={0.15} intensity={0.35} radius={0.7} />
         </EffectComposer>
       )}
     </Canvas>
