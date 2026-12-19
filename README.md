@@ -23,6 +23,7 @@ The form in `src/components/FinalCTA.jsx` posts to `api/preorder.js`, which rese
 
 - **Local dev:** `npm run dev` serves the API too. Without `DATABASE_URL`, reservations go to `.preorders.local.json` (git-ignored).
 - **Database:** add Neon Postgres to the Vercel project (Storage → Neon); it sets `DATABASE_URL`. The `preorders` table is created on first request. View or export it in the Neon console.
+- **Pre-order alerts:** set `RESEND_API_KEY` and `PREORDER_NOTIFY_EMAIL` (the brand inbox). That inbox gets an email for every new or changed pre-order, with Reply-To set to the customer. Until a domain is verified in Resend, `PREORDER_NOTIFY_EMAIL` must be the email the Resend account was created with. Without a database, these emails are the only record of pre-orders.
 - **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `ALXR <hello@yourdomain.com>`, on a domain verified in Resend). One email per address, on first reservation.
 - To use these locally, run `vercel env pull .env.local`.
 

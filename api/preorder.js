@@ -2,10 +2,17 @@
 // Runs as a Vercel Function in production and through a Vite middleware in `npm run dev`.
 //
 // Env:
-//   DATABASE_URL          Postgres connection string (Neon via the Vercel Marketplace sets this).
-//                         Without it, local dev saves to .preorders.local.json instead.
-//   RESEND_API_KEY        Optional. Sends a confirmation email on the first reservation per address.
-//   PREORDER_FROM_EMAIL   Required with RESEND_API_KEY, e.g. "ALXR <hello@yourdomain.com>".
+//   DATABASE_URL           Postgres connection string (Neon via the Vercel Marketplace sets this).
+//                          Without it, local dev saves to .preorders.local.json instead.
+//   RESEND_API_KEY         Sends email through Resend (resend.com). Needed for both emails below.
+//   PREORDER_NOTIFY_EMAIL  Inbox that gets an email for every pre-order (new or changed).
+//                          Until a domain is verified in Resend, this must be the Resend account's own email.
+//   PREORDER_FROM_EMAIL    Sender, e.g. "ALXR <hello@yourdomain.com>" on a verified domain.
+//                          Without it, only the owner notification is sent (from onboarding@resend.dev);
+//                          customer confirmations need a verified domain.
+//
+// On Vercel, at least one of DATABASE_URL or PREORDER_NOTIFY_EMAIL must be set. With no database,
+// the notification email is the only record, so a failed send is reported to the visitor as an error.
 import { BRAND, PREORDER } from '../src/config.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -36,17 +43,28 @@ export async function POST(request) {
 
   const priceCents = Math.round(pack.price * (1 - PREORDER.discount) * 100);
 
-  let created;
+  const saveFailed = () => json({ error: 'We could not save your reservation. Please try again.' }, 500);
+
+  let store;
+  let created = true; // without a database every sign-up counts as new
   try {
-    const store = await getStore();
-    created = await store.save({ email, pack: pack.id, priceCents });
+    store = await getStore();
+    if (store) created = await store.save({ email, pack: pack.id, priceCents });
+    else if (!ownerInbox()) throw new Error('Set DATABASE_URL or PREORDER_NOTIFY_EMAIL (with RESEND_API_KEY)');
   } catch (err) {
     console.error('preorder: save failed', err);
-    return json({ error: 'We could not save your reservation. Please try again.' }, 500);
+    return saveFailed();
+  }
+
+  try {
+    await notifyOwner(email, pack, priceCents, created);
+  } catch (err) {
+    console.error('preorder: owner notification failed', err);
+    if (!store) return saveFailed(); // the email was the only record
   }
 
   // One confirmation per address, so the form cannot be used to spam someone's inbox.
-  if (created) {
+  if (store && created) {
     try {
       await sendConfirmation(email, pack, priceCents);
     } catch (err) {
@@ -59,6 +77,8 @@ export async function POST(request) {
 
 let storePromise;
 function getStore() {
+  // On Vercel without a database there is no store; the owner notification is the record.
+  if (!process.env.DATABASE_URL && process.env.VERCEL) return Promise.resolve(null);
   storePromise ??= (process.env.DATABASE_URL ? postgresStore() : localStore()).catch((err) => {
     storePromise = undefined;
     throw err;
@@ -93,7 +113,6 @@ async function postgresStore() {
 
 // Dev-only fallback so the form works before a database is connected.
 async function localStore() {
-  if (process.env.VERCEL) throw new Error('DATABASE_URL is not set');
   const { readFile, writeFile } = await import('node:fs/promises');
   const file = new URL('../.preorders.local.json', import.meta.url);
   return {
@@ -108,11 +127,53 @@ async function localStore() {
   };
 }
 
+const formatPrice = (cents) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: PREORDER.currency }).format(cents / 100);
+
+function ownerInbox() {
+  const { RESEND_API_KEY, PREORDER_NOTIFY_EMAIL } = process.env;
+  return RESEND_API_KEY && PREORDER_NOTIFY_EMAIL ? PREORDER_NOTIFY_EMAIL : null;
+}
+
+async function sendEmail(message) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify(message),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
+
+// Emails the brand's inbox about every pre-order. Reply-To is the customer, so hitting
+// Reply in Gmail writes straight back to them.
+async function notifyOwner(email, pack, priceCents, created) {
+  const to = ownerInbox();
+  if (!to) return;
+  const when = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
+  const text = [
+    created ? `New ${BRAND} pre-order.` : `A customer changed their ${BRAND} pre-order.`,
+    '',
+    `Email:  ${email}`,
+    `Pack:   ${pack.label} (${pack.detail})`,
+    `Price:  ${formatPrice(priceCents)} after ${Math.round(PREORDER.discount * 100)}% early-bird discount`,
+    `Time:   ${when} IST`,
+    '',
+    'No payment was taken. Reply to this email to write to the customer.',
+  ].join('\n');
+  await sendEmail({
+    from: process.env.PREORDER_FROM_EMAIL || `${BRAND} Pre-orders <onboarding@resend.dev>`,
+    to,
+    reply_to: email,
+    subject: `${created ? 'New' : 'Updated'} pre-order: ${pack.label}, ${email}`,
+    text,
+  });
+}
+
 async function sendConfirmation(email, pack, priceCents) {
   const { RESEND_API_KEY, PREORDER_FROM_EMAIL } = process.env;
   if (!RESEND_API_KEY || !PREORDER_FROM_EMAIL) return;
 
-  const price = new Intl.NumberFormat('en-US', { style: 'currency', currency: PREORDER.currency }).format(priceCents / 100);
+  const price = formatPrice(priceCents);
   const off = Math.round(PREORDER.discount * 100);
   const text = [
     `Thanks for pre-ordering ${BRAND}.`,
@@ -123,10 +184,5 @@ async function sendConfirmation(email, pack, priceCents) {
     'Changed your mind? Just reply to this email and we will cancel your reservation.',
   ].join('\n');
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { authorization: `Bearer ${RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: PREORDER_FROM_EMAIL, to: email, subject: `Your ${BRAND} pre-order is reserved`, text }),
-  });
-  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  await sendEmail({ from: PREORDER_FROM_EMAIL, to: email, subject: `Your ${BRAND} pre-order is reserved`, text });
 }
