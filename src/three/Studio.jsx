@@ -1,6 +1,6 @@
 import { Environment, Lightformer } from '@react-three/drei';
 
-// Daylight product studio for the ALXR bottle: no direct lights, only large soft panels
+// Daylight product studio for the Simply Nogh bottle: no direct lights, only large soft panels
 // baked into the environment, like a bright photo studio with window light. Everything is
 // broad and diffused, so the matte bottle is evenly lit with no harsh rims or hot spots.
 export function BottleStudio() {

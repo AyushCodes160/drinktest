@@ -7,7 +7,7 @@
 //   RESEND_API_KEY         Sends email through Resend (resend.com). Needed for both emails below.
 //   PREORDER_NOTIFY_EMAIL  Inbox that gets an email for every pre-order (new or changed).
 //                          Until a domain is verified in Resend, this must be the Resend account's own email.
-//   PREORDER_FROM_EMAIL    Sender, e.g. "ALXR <hello@yourdomain.com>" on a verified domain.
+//   PREORDER_FROM_EMAIL    Sender, e.g. "Simply Nogh <hello@simplynogh.com>" on a verified domain.
 //                          Without it, only the owner notification is sent (from onboarding@resend.dev);
 //                          customer confirmations need a verified domain.
 //

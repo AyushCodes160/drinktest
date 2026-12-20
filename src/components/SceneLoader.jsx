@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BRAND } from '../config';
+import Mascot from '../brand/Mascot';
 
-// Full-screen loader shown until the 3D scene is compiled and ready. A pulsing ALXR mark,
+// Full-screen loader shown until the 3D scene is compiled and ready. A pulsing brand mark,
 // a hairline progress bar and a percentage counter. Scrolling is held while it's up so the
 // story starts from the top.
 export default function SceneLoader({ visible, progress }) {
@@ -47,10 +48,7 @@ export default function SceneLoader({ visible, progress }) {
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
               className="font-wide flex items-center gap-3 text-2xl font-semibold tracking-[0.08em] text-ink"
             >
-              <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M9 24 L16 8 L23 24" fill="none" stroke="var(--color-accent)" strokeWidth="3.2" strokeLinejoin="round" />
-                <path d="M12.2 18.5h7.6" stroke="var(--color-ink)" strokeWidth="2.4" />
-              </svg>
+              <Mascot height={40} className="text-ink" />
               {BRAND}
             </motion.div>
             <div className="h-px w-48 overflow-hidden bg-ink/10">

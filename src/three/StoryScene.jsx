@@ -45,7 +45,7 @@ function SceneReady({ onReady }) {
   return null;
 }
 
-// The fixed 3D layer behind the page: the ALXR bottle story, lit only by a soft daylight environment.
+// The fixed 3D layer behind the page: the Simply Nogh bottle story, lit only by a soft daylight environment.
 export default function StoryScene({ tier = 'desktop', reducedMotion = false, onProgress, onReady }) {
   const q = QUALITY[tier];
   return (

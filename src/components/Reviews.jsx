@@ -1,6 +1,6 @@
 import { Star } from 'lucide-react';
 import SectionHeading from './SectionHeading';
-import { REVIEWS } from '../config';
+import { BRAND, REVIEWS } from '../config';
 
 function ReviewCard({ review }) {
   const initials = review.name.split(' ').map((p) => p[0]).join('');
@@ -51,7 +51,7 @@ export default function Reviews() {
         <SectionHeading
           eyebrow="Early testers"
           title="Fewer decisions. Better fuel."
-          subtitle="What our beta group said after four weeks of replacing one meal a day with ALXR."
+          subtitle={`What our beta group said after four weeks of replacing one meal a day with ${BRAND}.`}
         />
         <div className="mt-8 flex items-center justify-center gap-3 text-sm text-muted">
           <span className="flex gap-0.5 text-accent">

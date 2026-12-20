@@ -90,7 +90,7 @@ export default function Nutrition() {
               >
                 <h3 className="font-wide text-lg font-semibold">Four hours, no crash</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">Low-glycemic carbs release slowly, so energy stays level instead of spiking.</p>
-                <svg viewBox="0 0 220 68" className="mt-5 w-full" role="img" aria-label="Illustration: blood sugar stays level over four hours with ALXR, while a sugary breakfast spikes and crashes">
+                <svg viewBox="0 0 220 68" className="mt-5 w-full" role="img" aria-label={`Illustration: blood sugar stays level over four hours with ${BRAND}, while a sugary breakfast spikes and crashes`}>
                   {[16, 36, 56].map((y) => <line key={y} x1="0" x2="220" y1={y} y2={y} stroke="rgb(43 35 29 / 0.08)" />)}
                   <path d="M0 54 C 18 8, 34 6, 52 46 S 86 60, 110 58" fill="none" stroke="rgb(43 35 29 / 0.35)" strokeWidth="1.5" strokeDasharray="3 3" />
                   <motion.path

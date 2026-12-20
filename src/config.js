@@ -1,6 +1,6 @@
 // Central place for brand copy and imagery — swap these to rebrand the page.
 
-export const BRAND = 'ALXR';
+export const BRAND = 'Simply Nogh';
 export const TAGLINE = ['Total sustenance.', 'Pure velocity.'];
 export const DESCRIPTOR = 'All-in-one liquid nutrition';
 

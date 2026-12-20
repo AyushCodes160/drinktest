@@ -1,6 +1,6 @@
-# ALXR landing page
+# Simply Nogh landing page
 
-Scroll-driven 3D landing page for ALXR, all-in-one liquid nutrition.
+Scroll-driven 3D landing page for Simply Nogh, all-in-one liquid nutrition.
 React 19 · Tailwind CSS v4 · Framer Motion · React Three Fiber + drei · postprocessing · Lenis.
 
 ```bash
@@ -25,7 +25,7 @@ The form in `src/components/FinalCTA.jsx` posts to `api/preorder.js`, which rese
 - **Database:** add Neon Postgres to the Vercel project (Storage → Neon); it sets `DATABASE_URL`. The `preorders` table is created on first request. View or export it in the Neon console.
 - **Bot protection:** Vercel BotID (`botid`) checks every submission invisibly: `initBotId` in `src/main.jsx`, `checkBotId` in `api/preorder.js`. It always passes in local dev, and `curl` against the deployed API is treated as a bot.
 - **Pre-order alerts:** set `RESEND_API_KEY` and `PREORDER_NOTIFY_EMAIL` (the brand inbox). That inbox gets an email for every new or changed pre-order, with Reply-To set to the customer. Until a domain is verified in Resend, `PREORDER_NOTIFY_EMAIL` must be the email the Resend account was created with. Without a database, these emails are the only record of pre-orders.
-- **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `ALXR <hello@yourdomain.com>`, on a domain verified in Resend). One email per address, on first reservation.
+- **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `Simply Nogh <hello@simplynogh.com>`, on a domain verified in Resend). One email per address, on first reservation.
 - To use these locally, run `vercel env pull .env.local`.
 
 ## Before launch

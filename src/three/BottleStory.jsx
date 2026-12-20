@@ -5,10 +5,11 @@ import { easing } from 'maath';
 import { BOTTLE_BEATS as B, bottleTurnAt, cameraAt, ease, layoutAt, seg, story } from './story';
 import { placeCamera } from './cameraRig';
 import CreamVortex from './CreamVortex';
+import { drawMascot, MASCOT_H, MASCOT_W } from '../brand/mascotPath';
 
 const TAU = Math.PI * 2;
 
-// ALXR 500 mL bottle (scene units, centered near the origin). Ergonomic silhouette: full
+// Simply Nogh 500 mL bottle (scene units, centered near the origin). Ergonomic silhouette: full
 // base, a gentle grip waist, broad shoulder and a short neck under a metal collar.
 const SILHOUETTE = [
   [0.0, -1.75], [0.42, -1.75], [0.56, -1.72], [0.625, -1.64], [0.645, -1.5], [0.645, -1.1],
@@ -63,16 +64,26 @@ function drawBody(ctx) {
   const g = ctx.createLinearGradient(-500, 0, 500, 0);
   g.addColorStop(0, '#c9d1dc'); g.addColorStop(0.5, '#eef2f7'); g.addColorStop(1, '#c9d1dc');
   ctx.fillStyle = g;
-  ctx.fillText('ALXR', 0, 0);
-  // Golden-cream hairline and descriptor alongside the wordmark
+  ctx.fillText('NOGH', 0, 0);
+  // "SIMPLY" runs alongside the main word, letterspaced in golden cream
+  ctx.font = '800 expanded 96px Archivo, "Arial Black", sans-serif';
   ctx.fillStyle = '#e8c37e';
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '24px';
+  ctx.fillText('SIMPLY', 12, -215);
+  if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+  // Golden-cream hairline and descriptors on the other side
   ctx.fillRect(-520, 190, 1040, 4);
   ctx.font = '700 46px "Plus Jakarta Sans", sans-serif';
   ctx.fillStyle = 'rgba(232,195,126,0.95)';
   ctx.fillText('VANILLA CREAM  ·  500 mL', 0, 250);
+  ctx.font = '700 34px "Plus Jakarta Sans", sans-serif';
   ctx.fillStyle = 'rgba(226,232,240,0.55)';
-  ctx.fillText('35G PROTEIN  ·  26 VITAMINS & MINERALS  ·  ZERO REFINED SUGAR', 0, -205);
+  ctx.fillText('35G PROTEIN  ·  26 VITAMINS & MINERALS  ·  ZERO REFINED SUGAR', 0, 305);
   ctx.restore();
+
+  // The bear mascot, upright, under the wordmark
+  const mh = 220;
+  drawMascot(ctx, cx - (mh * MASCOT_W) / MASCOT_H / 2, H * 0.47 + 610, mh, '#e6ebf2');
 
   // Back: quiet descriptor and a golden band
   ctx.textAlign = 'center';
@@ -93,10 +104,9 @@ function drawCapTop(ctx) {
   }
   ctx.strokeStyle = '#e8c37e'; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.arc(c, c, c * 0.78, 0, TAU); ctx.stroke();
-  ctx.font = '900 expanded 92px Archivo, "Arial Black", sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#dfe5ee';
-  ctx.fillText('ALXR', c, c + 4);
+  // The bear mascot in the middle of the cap
+  const mh = 250;
+  drawMascot(ctx, c - (mh * MASCOT_W) / MASCOT_H / 2, c - mh / 2, mh, '#dfe5ee');
 }
 
 function useCanvasTexture(width, height, draw) {
@@ -253,7 +263,7 @@ export default function BottleStory({ tier, reducedMotion }) {
     <group ref={model}>
       <GroundShadow y={BASE_Y - 0.01} radius={0.65} />
       <group ref={spin}>
-        {/* Soft-touch matte body with the vertical ALXR wordmark */}
+        {/* Soft-touch matte body with the vertical Simply Nogh wordmark */}
         <mesh geometry={bodyGeo}>
           <meshPhysicalMaterial
             map={bodyTex}
