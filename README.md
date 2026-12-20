@@ -31,7 +31,7 @@ The form in `src/components/FinalCTA.jsx` posts to `api/preorder.js`, which rese
 ## Before launch
 - Fill in `LEGAL` in `src/config.js` (company name, address, FSSAI number, contact, grievance officer, delivery area). Until then `/privacy` and `/terms` show a Draft banner with the blanks highlighted. Have the text reviewed.
 - Testimonials in `config.js` are placeholders and the section is hidden (`SHOW_REVIEWS`); replace them with real, attributable reviews before turning it on.
-- The share image is `public/og.jpg` (1200×630); the link-preview tags in `index.html` point at drinktest.vercel.app, so update them if the domain changes.
+- The share image is `public/og.jpg` (1200×630); the link-preview tags in `index.html` point at simplynogh.com, so update them if the domain changes.
 - In the Vercel dashboard, enable **Analytics** for the project so visit stats start recording.
 - Nutrition numbers and claims are sample copy; have them checked against your actual formula and label rules.
 
