@@ -1,45 +1,51 @@
-// Central place for brand copy and imagery — swap these to rebrand the page.
+// Central place for brand copy and product facts. Everything shown on the page, the pouch
+// artwork and the pre-order emails reads from here, so the founder's final details only need
+// to be changed in this file.
 
-export const BRAND = 'Simply Nogh';
-export const TAGLINE = ['Total sustenance.', 'Pure velocity.'];
-export const DESCRIPTOR = 'All-in-one liquid nutrition';
+export const BRAND = 'Simplynogh';
+export const PRODUCT = 'Premium ice cream';
+export const BATCH = '001'; // printed in red on the pouch sticker and around the site
 
-// Reviews stay hidden until there are real, attributable ones (the current set is placeholder).
-export const SHOW_REVIEWS = false;
+// Facts printed on the pouch itself. Nothing here is a nutrition or health claim.
+export const POUCH = {
+  flavour: 'Chocolate',
+  size: '80 ml',
+  storage: '−15 °C',
+  blurb: 'Crafted with the finest ingredients for a rich and indulgent experience.',
+};
 
 export const NAV_LINKS = [
-  { label: 'Nutrition', href: '#nutrition' },
+  { label: 'The pouch', href: '#enough' },
   { label: 'Ingredients', href: '#ingredients' },
-  ...(SHOW_REVIEWS ? [{ label: 'Reviews', href: '#reviews' }] : []),
+  { label: 'Our bear', href: '#bear' },
 ];
 
+// The ingredient list from the back of the pouch, in label order, each with a plain explanation.
 export const INGREDIENTS = [
-  { name: 'Microfiltered milk protein isolate', amount: '35 g', note: 'Cold-filtered whey and micellar casein: fast and slow amino acids in one pour.' },
-  { name: 'Gluten-free oats & isomaltulose', amount: '34 g', note: 'Low-glycemic carbohydrates that release slowly. Zero refined sugar.' },
-  { name: 'MCT & high-oleic sunflower oil', amount: '16 g', note: 'Clean fats for steady energy and fat-soluble vitamin uptake.' },
-  { name: 'Digestive enzyme blend', amount: '250 mg', note: 'Protease, lactase and amylase so every gram is easy to digest.' },
-  { name: 'Prebiotic fibre (acacia & inulin)', amount: '9 g', note: 'Feeds the gut microbiome and keeps you full for hours.' },
-  { name: '26 bioavailable micronutrients', amount: '100%', note: 'Methylated B12 and folate, magnesium bisglycinate, D3 + K2 and more.' },
+  { name: 'Milk', note: 'The base. Fresh milk gives the body and the clean dairy taste.' },
+  { name: 'Cream', note: 'Where the richness comes from. More cream, slower melt, rounder flavour.' },
+  { name: 'Sugar', note: "Yes, sugar. It keeps ice cream soft enough to eat instead of freezing into a brick. We won't pretend otherwise." },
+  { name: 'Cocoa', note: 'For depth: the dark, slightly bitter edge underneath the sweetness.' },
+  { name: 'Chocolate', note: 'Real chocolate on top of the cocoa, for the round, melting chocolate flavour.' },
+  { name: 'Skimmed milk powder', note: 'Milk with the water and fat taken out. It adds milk solids so the texture stays dense, not icy.' },
+  { name: 'Emulsifier (E471)', code: 'E471', note: 'Mono- and diglycerides of fatty acids. It helps the fat and water stay mixed, which keeps every spoon smooth.' },
+  { name: 'Stabiliser (E412)', code: 'E412', note: 'Guar gum, from the guar bean. It slows ice crystals from forming in the freezer.' },
+  { name: 'Vanilla extract', note: 'A little vanilla rounds out the chocolate. It is extract, not flavouring.' },
 ];
 
-// Placeholder testimonials for the template — replace with real, attributable reviews before launch.
-export const REVIEWS = [
-  { name: 'Maya R.', role: 'Product designer', text: 'Tastes like a proper vanilla milkshake, and I am not hungry until dinner. It replaced my desk lunch.' },
-  { name: 'Daniel K.', role: 'Marathon runner', text: 'Thirty-five grams of protein that actually sits well. No bloating on long-run days.' },
-  { name: 'Priya S.', role: 'ER nurse', text: 'Twelve-hour shifts with no time to sit. One bottle carries me four hours, easily.' },
-  { name: 'Tom W.', role: 'Founder', text: 'Breakfast went from twenty minutes to twenty seconds, and my macros are finally consistent.' },
-  { name: 'Aisha B.', role: 'PhD student', text: 'Creamy, not chalky. No sugar crash at 3pm. I keep a few in the lab fridge.' },
-  { name: 'Leo M.', role: 'Software engineer', text: 'I stopped thinking about lunch. Focus in the afternoon is noticeably better.' },
-  { name: 'Hannah J.', role: 'Parent of three', text: 'The only breakfast I can finish before school drop-off. Clean label, too.' },
-  { name: 'Carlos V.', role: 'Powerlifter', text: 'Microfiltered protein plus real carbs. It lives in my gym bag now.' },
-];
+// Reviews stay hidden until there are real, attributable ones. Add them here and the section
+// appears on its own: { name, role, text }.
+export const REVIEWS = [];
+export const SHOW_REVIEWS = REVIEWS.length > 0;
 
+// Pre-order packs. PLACEHOLDERS until the founder confirms pack sizes; prices stay null
+// (shown as "announced before launch") until real prices are set. Prices are in rupees.
 export const PREORDER = {
   discount: 0.2,
-  currency: 'USD',
+  currency: 'INR',
   packs: [
-    { id: '12', label: '12-pack', detail: '12 × 500 mL', price: 59 },
-    { id: '24', label: '24-pack', detail: '24 × 500 mL', price: 108, tag: 'Best value' },
+    { id: 'box-6', label: 'Box of 6', detail: `6 × ${POUCH.size} pouches`, price: null },
+    { id: 'box-12', label: 'Box of 12', detail: `12 × ${POUCH.size} pouches`, price: null, tag: 'For sharing' },
   ],
 };
 
@@ -53,5 +59,5 @@ export const LEGAL = {
   grievanceOfficer: '', // name of the person handling privacy requests (DPDP Act)
   fssaiLicence: '', // FSSAI licence or registration number
   deliveryArea: '', // e.g. "Delhi NCR" or "across India"
-  updated: '19 December 2026',
+  updated: '22 December 2026',
 };

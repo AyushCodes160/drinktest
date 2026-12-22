@@ -128,7 +128,7 @@ function Terms() {
 
       <h2>Price and discount</h2>
       <ul>
-        <li>The early-bird price shown when you reserve includes the {off} discount on your first order.</li>
+        <li>Your reservation gets {off} off your first order. Where a price is shown when you reserve, it already includes that discount; where it is not shown yet, we will announce it before launch.</li>
         <li>Before the first batch ships, we will email you a link to complete your order, with the final price including GST and any delivery charges. You can decide then.</li>
         <li>The discount applies to one order per email address and cannot be exchanged for cash.</li>
       </ul>
@@ -150,8 +150,8 @@ function Terms() {
       <p>
         {BRAND} is a food product, not a medicine, and is not intended to diagnose, treat or prevent any disease. Check
         the ingredients if you have allergies, and ask a doctor before use if you are pregnant, breastfeeding or have a
-        medical condition. The nutrition figures on this site describe the launch recipe; the label on the bottle is
-        the final reference.
+        medical condition. It contains milk. The ingredient list on this site describes the launch recipe; the label on the pouch
+        is the final reference.
       </p>
 
       <h2>Liability</h2>

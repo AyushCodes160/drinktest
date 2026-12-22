@@ -7,7 +7,7 @@
 //   RESEND_API_KEY         Sends email through Resend (resend.com). Needed for both emails below.
 //   PREORDER_NOTIFY_EMAIL  Inbox that gets an email for every pre-order (new or changed).
 //                          Until a domain is verified in Resend, this must be the Resend account's own email.
-//   PREORDER_FROM_EMAIL    Sender, e.g. "Simply Nogh <hello@simplynogh.com>" on a verified domain.
+//   PREORDER_FROM_EMAIL    Sender, e.g. "Simplynogh <hello@simplynogh.com>" on a verified domain.
 //                          Without it, only the owner notification is sent (from onboarding@resend.dev);
 //                          customer confirmations need a verified domain.
 //
@@ -52,7 +52,8 @@ export async function POST(request) {
   const pack = PREORDER.packs.find((p) => p.id === String(input.pack ?? ''));
   if (!pack) return json({ error: 'Please choose a pack.' }, 400);
 
-  const priceCents = Math.round(pack.price * (1 - PREORDER.discount) * 100);
+  // Prices can be unset before launch; 0 is stored then and the emails say it's to be announced.
+  const priceCents = pack.price == null ? 0 : Math.round(pack.price * (1 - PREORDER.discount) * 100);
 
   const saveFailed = () => json({ error: 'We could not save your reservation. Please try again.' }, 500);
 
@@ -166,7 +167,9 @@ async function notifyOwner(email, pack, priceCents, created) {
     '',
     `Email:  ${email}`,
     `Pack:   ${pack.label} (${pack.detail})`,
-    `Price:  ${formatPrice(priceCents)} after ${Math.round(PREORDER.discount * 100)}% early-bird discount`,
+    priceCents
+      ? `Price:  ${formatPrice(priceCents)} after ${Math.round(PREORDER.discount * 100)}% early-bird discount`
+      : `Price:  not set yet (${Math.round(PREORDER.discount * 100)}% early-bird discount promised)`,
     `Time:   ${when} IST`,
     '',
     'No payment was taken. Reply to this email to write to the customer.',
@@ -184,12 +187,14 @@ async function sendConfirmation(email, pack, priceCents) {
   const { RESEND_API_KEY, PREORDER_FROM_EMAIL } = process.env;
   if (!RESEND_API_KEY || !PREORDER_FROM_EMAIL) return;
 
-  const price = formatPrice(priceCents);
   const off = Math.round(PREORDER.discount * 100);
+  const priceLine = priceCents
+    ? `at the early-bird price of ${formatPrice(priceCents)} (${off}% off)`
+    : `with ${off}% off your first order (we'll announce the price before launch)`;
   const text = [
     `Thanks for pre-ordering ${BRAND}.`,
     '',
-    `We've reserved a ${pack.label} (${pack.detail}) for you at the early-bird price of ${price} (${off}% off).`,
+    `We've reserved a ${pack.label} (${pack.detail}) for you ${priceLine}.`,
     `Nothing has been charged. Before the first batch ships we'll email you your ${off}% code and a link to complete your order.`,
     '',
     'Changed your mind? Just reply to this email and we will cancel your reservation.',

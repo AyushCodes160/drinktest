@@ -38,11 +38,11 @@ export default function StoryLayer() {
     <>
     <SceneLoader visible={!ready} progress={progress} />
     <div aria-hidden="true" className="pointer-events-none">
-      {/* Plain warm paper behind everything; the bottle is the only thing that carries colour. */}
+      {/* Plain warm paper behind everything; the pouch is the only thing in 3D. */}
       <div className="fixed inset-0 -z-20 bg-paper" />
 
       {/* Sized to the large viewport so mobile address-bar show/hide never resizes the canvas.
-          On phones and tablets the scene places the bottle inside the page's open gaps
+          On phones and tablets the scene places the pouch inside the page's open gaps
           (data-stage), so it never sits behind copy. The canvas stays invisible until the
           scene reports ready, then fades in, so nothing pops or flashes untextured.
           touch-none + pointer-events-none: taps and swipes always go to the page. */}

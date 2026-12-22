@@ -4,8 +4,10 @@ import Navbar from './components/Navbar';
 import ScrollProgress from './components/ScrollProgress';
 import StoryLayer from './components/StoryLayer';
 import Hero from './components/Hero';
-import Nutrition from './components/Nutrition';
+import Marquee from './components/Marquee';
+import Enough from './components/Enough';
 import Ingredients from './components/Ingredients';
+import Bear from './components/Bear';
 import Reviews from './components/Reviews';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
@@ -20,7 +22,7 @@ export default function App() {
   return (
     // "user" respects the OS reduced-motion setting for every Framer Motion animation.
     <MotionConfig reducedMotion="user">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-[10px] focus:bg-accent focus:px-4 focus:py-2 focus:text-paper">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:rounded-[6px] focus:bg-cocoa focus:px-4 focus:py-2 focus:text-card">
         Skip to content
       </a>
       <StoryLayer />
@@ -29,8 +31,10 @@ export default function App() {
       <main id="main" className="relative z-10">
         <div id="top" />
         <Hero />
-        <Nutrition />
+        <Marquee />
+        <Enough />
         <Ingredients />
+        <Bear />
         {SHOW_REVIEWS && <Reviews />}
         <FinalCTA />
       </main>

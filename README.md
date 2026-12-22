@@ -1,6 +1,6 @@
-# Simply Nogh landing page
+# Simplynogh landing page
 
-Scroll-driven 3D landing page for Simply Nogh, all-in-one liquid nutrition.
+Scroll-driven 3D landing page for Simplynogh, premium chocolate ice cream in an 80 ml pouch.
 React 19 · Tailwind CSS v4 · Framer Motion · React Three Fiber + drei · postprocessing · Lenis.
 
 ```bash
@@ -11,10 +11,10 @@ npm run build    # production build in dist/
 
 ## Customize
 - **Brand, copy, ingredients, reviews, pre-order packs:** `src/config.js`
-- **Palette & type:** `@theme` block in `src/index.css` (obsidian/graphite canvas, Titanium Frost, golden-cream `--color-accent`, cyan `--color-accent-2` for nutrient stats; Archivo for display)
-- **Bottle:** `src/three/BottleStory.jsx` (silhouette, soft-touch material, collar, ridged cap, wordmark texture drawn at runtime); lighting in `src/three/Studio.jsx`
-- **Cream vortex:** `src/three/CreamVortex.jsx` (ribbon paths and the cream shader)
-- **Scroll story:** sections marked `data-story="0..3"` are the waypoints. `BOTTLE_BEATS` (twist, pop, ribbon, widen, retract, drop, shut, settle), the camera path, the bottle's turn and per-device `LAYOUTS` live in `src/three/story.js`. On phones/tablets the bottle docks into the page's open gaps (`data-stage`); on desktop it lands beside the pre-order card.
+- **Palette & type:** `@theme` block in `src/index.css` (label cream paper, olive-black ink, stamp red, the pouch's chocolate and gold; Archivo for everything, Courier Prime for batch numbers and notes). The perforated `stamp` utility draws the postage-stamp card edges.
+- **Lighting:** `src/three/Studio.jsx` (soft studio panels plus two tall strip lights for the satin highlights)
+- **Scroll story:** sections marked `data-story="0..3"` are the waypoints (hero, why "enough", ingredients, pre-order). The pouch's pose (`POSE`: turn, tilt, pitch), the camera path and per-device `LAYOUTS` live in `src/three/story.js`. On phones/tablets the pouch docks into the page's open gaps (`data-stage`); on desktop it lands beside the pre-order card.
+- **Pouch:** `src/three/PouchStory.jsx` builds the pillow-pouch shape; `src/three/pouchArt.js` redraws the front and back artwork on canvases (colour plus a roughness/metalness map for the gold foil). Product facts, ingredients and packs come from `src/config.js`.
 - **Pre-orders:** see [Pre-orders](#pre-orders) below
 
 ## Pre-orders
@@ -25,7 +25,7 @@ The form in `src/components/FinalCTA.jsx` posts to `api/preorder.js`, which rese
 - **Database:** add Neon Postgres to the Vercel project (Storage → Neon); it sets `DATABASE_URL`. The `preorders` table is created on first request. View or export it in the Neon console.
 - **Bot protection:** Vercel BotID (`botid`) checks every submission invisibly: `initBotId` in `src/main.jsx`, `checkBotId` in `api/preorder.js`. It always passes in local dev, and `curl` against the deployed API is treated as a bot.
 - **Pre-order alerts:** set `RESEND_API_KEY` and `PREORDER_NOTIFY_EMAIL` (the brand inbox). That inbox gets an email for every new or changed pre-order, with Reply-To set to the customer. Until a domain is verified in Resend, `PREORDER_NOTIFY_EMAIL` must be the email the Resend account was created with. Without a database, these emails are the only record of pre-orders.
-- **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `Simply Nogh <hello@simplynogh.com>`, on a domain verified in Resend). One email per address, on first reservation.
+- **Confirmation email (optional):** set `RESEND_API_KEY` and `PREORDER_FROM_EMAIL` (e.g. `Simplynogh <hello@simplynogh.com>`, on a domain verified in Resend). One email per address, on first reservation.
 - To use these locally, run `vercel env pull .env.local`.
 
 ## Before launch

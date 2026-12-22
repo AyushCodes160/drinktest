@@ -2,22 +2,31 @@
 @import 'lenis/dist/lenis.css';
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Archivo', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
+  /* One grotesk family (Archivo, variable width) for everything, plus a typewriter face for
+     batch numbers and side notes, both taken from the pouch's stamp label. */
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Courier Prime', ui-monospace, 'SFMono-Regular', monospace;
 
-  /* Simply Nogh wellness palette: warm oat paper, espresso ink, earthy accents */
-  --color-paper: #fdfbf7;      /* main background */
-  --color-oat: #f5f2ea;        /* secondary surfaces, footer */
-  --color-ink: #2b231d;        /* espresso type */
-  --color-muted: #6e6358;
-  --color-line: rgb(43 35 29 / 0.1);
-  --color-accent: #4a5d23;     /* matcha: the one accent (actions, the protein figure) */
-  --color-accent-strong: #3d4d1c; /* matcha, pressed/hover */
-  --color-danger: #b3261e;     /* form errors only */
+  /* Simplynogh palette: label paper, olive-black ink, stamp red, and the pouch's chocolate and gold */
+  --color-paper: #efe9dd;        /* page background: the stamp label's cream */
+  --color-card: #f7f3ea;         /* raised surfaces on the page */
+  --color-ink: #1f2a1d;          /* olive-black type, as printed on the label */
+  --color-muted: #5f6455;
+  --color-line: rgb(31 42 29 / 0.16);
+  --color-cocoa: #33241c;        /* the pouch */
+  --color-cocoa-deep: #241912;
+  --color-gold: #c9a15f;         /* the pouch's gold foil */
+  --color-gold-soft: #e3cfa6;
+  --color-stamp: #c2372b;        /* the red batch number; used sparingly */
+  --color-accent: #33241c;       /* actions are chocolate */
+  --color-accent-strong: #241912;
+  --color-danger: #b3261e;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --animate-marquee: marquee var(--marquee-duration, 45s) linear infinite;
-  --animate-marquee-reverse: marquee var(--marquee-duration, 45s) linear infinite reverse;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-marquee-reverse: marquee var(--marquee-duration, 40s) linear infinite reverse;
+  --animate-spin-slow: spin 28s linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -42,47 +51,62 @@
   }
   body {
     @apply bg-paper text-ink font-sans;
+    overflow-x: clip;
   }
   ::selection {
-    @apply bg-accent text-paper;
+    @apply bg-cocoa text-gold-soft;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-stamp;
   }
 }
 
-/* A faint light halo keeps espresso copy crisp if the bottle passes behind it */
-@utility text-legible {
-  text-shadow: 0 1px 14px rgb(253 251 247 / 0.9);
-}
-
-/* Panels over the scene: a quiet raised paper surface with a hairline and a small neutral
-   shadow. Opaque enough that copy stays readable when the bottle passes behind. */
-@utility panel {
-  background: rgb(253 251 247 / 0.94);
-  border: 1px solid var(--color-line);
-  box-shadow: 0 8px 24px rgb(43 35 29 / 0.06);
-}
-
-/* Food-label rule (the page's signature): a heavy ink rule, used above every set of figures. */
-@utility label-rule {
-  border-top: 3px solid var(--color-ink);
-}
-
-/* Display type: Archivo, widened, for the wordmark and headings */
+/* Display type: wide, light-weight capitals like the label's "LONDON DRY GIN" line */
 @utility font-wide {
   font-family: var(--font-display);
-  font-stretch: 118%;
+  font-stretch: 115%;
 }
 
+/* Small tracked capitals for eyebrows, table heads and the label's fine print */
+@utility caps {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-stretch: 112%;
+}
 
+/* A faint paper halo keeps ink copy crisp if the pouch passes behind it */
+@utility text-legible {
+  text-shadow: 0 1px 14px rgb(239 233 221 / 0.9);
+}
+
+/* Raised label paper over the scene */
+@utility panel {
+  background: rgb(247 243 234 / 0.96);
+  border: 1px solid var(--color-line);
+}
+
+/* The label's rule: a thin olive line between rows */
+@utility rule {
+  border-color: var(--color-line);
+}
+
+/* Perforated postage-stamp edge, as on the pouch sticker. Paints the card itself (no
+   border), so it sits on any background and casts a real outline shadow via drop-shadow.
+   --stamp is the card colour, --r the perforation radius. */
+@utility stamp {
+  --r: 6px;
+  background:
+    radial-gradient(var(--r), #0000 97%, var(--stamp, var(--color-card))) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(var(--stamp, var(--color-card)) 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  filter: drop-shadow(0 10px 22px rgb(36 25 18 / 0.1));
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-marquee-reverse { animation: none; }
+  .animate-marquee, .animate-marquee-reverse, .animate-spin-slow { animation: none; }
 }
 
 /* Long-form text on the privacy and terms pages */
-.legal h1 { font-family: var(--font-display); font-stretch: 118%; font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.05; font-weight: 600; letter-spacing: -0.03em; }
+.legal h1 { font-family: var(--font-display); font-stretch: 115%; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.05; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; }
 .legal .lede { margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.6; color: var(--color-muted); }
 .legal h2 { margin-top: 2.75rem; font-size: 1.25rem; font-weight: 600; }
 .legal p, .legal li { line-height: 1.7; }

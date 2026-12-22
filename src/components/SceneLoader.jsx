@@ -46,7 +46,7 @@ export default function SceneLoader({ visible, progress }) {
             <motion.div
               animate={reduce ? undefined : { opacity: [0.55, 1, 0.55], scale: [0.98, 1, 0.98] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-              className="font-wide flex items-center gap-3 text-2xl font-semibold tracking-[0.08em] text-ink"
+              className="font-wide flex items-center gap-3 text-xl font-medium tracking-[0.2em] text-ink uppercase"
             >
               <Mascot height={40} className="text-ink" />
               {BRAND}
@@ -54,7 +54,7 @@ export default function SceneLoader({ visible, progress }) {
             <div className="h-px w-48 overflow-hidden bg-ink/10">
               <div className="h-full origin-left bg-accent" style={{ transform: `scaleX(${shown / 100})` }} />
             </div>
-            <span className="text-xs text-muted tabular-nums">{Math.round(shown)}%</span>
+            <span className="font-mono text-sm text-stamp tabular-nums">{Math.round(shown)}%</span>
           </div>
         </motion.div>
       )}
