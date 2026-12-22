@@ -9,7 +9,9 @@ export default function useSmoothScroll() {
 
     const lenis = new Lenis({
       lerp: 0.09,
-      anchors: { offset: -72 },
+      // Anchor jumps land under the fixed header: each target sets its own scroll-margin-top
+      // (scroll-mt-28), which Lenis applies.
+      anchors: true,
       // Ignore input while the 3D scene is still loading (the page is held at the top).
       prevent: () => document.documentElement.classList.contains('is-loading'),
     });

@@ -60,9 +60,11 @@ export default function FinalCTA() {
   }
 
   return (
-    <section id="reserve" data-story="3" className="relative scroll-mt-28 overflow-hidden px-5 py-24 md:px-8 md:py-36">
+    <section data-story="3" className="relative overflow-hidden px-5 py-24 md:px-8 md:py-36">
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-        <Rise className="stamp relative px-6 py-10 sm:px-10 sm:py-12 md:px-12" style={{ '--r': '7px' }}>
+        {/* Pre-order links land on this card (not the section), so the whole stamp is in view.
+            scroll-mt-32 = header height plus the 16px the card rises as it fades in. */}
+        <Rise id="reserve" className="stamp relative scroll-mt-32 px-6 py-10 sm:px-10 sm:py-12 md:px-12" style={{ '--r': '7px' }}>
           <SectionHeading number={BATCH} eyebrow="First batch, limited run" title={['Reserve the', 'first batch']} />
           <p className="mt-5 max-w-md text-muted">
             Batch No. {BATCH} ships at launch. Reserve a box today: nothing is charged now, and you get {OFF} off your first order.
