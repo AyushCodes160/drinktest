@@ -6,8 +6,9 @@ const { damp } = THREE.MathUtils;
 // Flies the camera for one frame of the scroll story.
 //  - orbits `targetY` (world units) using the story's camera stop `cam`
 //  - phones/tablets: pulls back by screen shape and docks the product inside the nearest open
-//    gap in the page (data-stage); desktop: places it with the layout's lens shift
-//  - `state` is a per-scene ref object ({ stage, ny }) that keeps the docking smooth
+//    gap in the page (data-stage), with state.vis saying how present it is; desktop: places it
+//    with the layout's lens shift
+//  - `state` is a per-scene ref object ({ stage, ny, vis }) that keeps the docking smooth
 //  - `anchorBlend` (0..1, desktop only) moves the product onto the pre-order stage so it lands
 //    beside the checkout card and scrolls away with it, never over the footer
 export function placeCamera({ camera, size, tier, layout, cam, targetY, d, state, target, anchorBlend = 0 }) {
@@ -28,18 +29,31 @@ export function placeCamera({ camera, size, tier, layout, cam, targetY, d, state
   let nx;
   let ny;
   if (compact) {
-    // Sit centered inside the nearest open gap and scroll with it. Moving to a new gap glides;
-    // if both are off-screen it jumps there directly instead of sweeping across the copy.
-    const st = story.stage;
-    if (st.index !== state.stage) {
-      if (Math.abs(st.ny - state.ny) > 1.2 && Math.abs(state.ny) > 0.9) state.ny = st.ny;
-      state.stage = st.index;
+    // Sit centred in an open gap and scroll with it, but never ride it off the edge of the
+    // screen: the pouch shrinks away as its gap nears the top or bottom and grows back in the
+    // next gap. When a new gap becomes the nearest, it first finishes leaving the old one, so
+    // it never glides across the copy between them. state.vis (0..1) is that presence.
+    const nys = story.stageNys;
+    const want = story.stage.index;
+    if (state.stage < 0 || nys[state.stage] === undefined) {
+      state.stage = want;
+      state.vis = 0;
     }
-    state.ny = damp(state.ny, st.ny, 14, d);
+    const at = nys[state.stage] ?? -2;
+    if (want !== state.stage) {
+      state.vis = damp(state.vis, 0, 16, d);
+      if (state.vis < 0.03 || Math.abs(at) > 1.1) {
+        state.stage = want;
+        state.vis = 0;
+      }
+    } else {
+      // Full size while the gap's centre is in the middle 70% of the screen, gone by 93%.
+      const edge = Math.min(1, Math.max(0, (Math.abs(at) - 0.35) / 0.58));
+      state.vis = damp(state.vis, 1 - edge * edge * (3 - 2 * edge), 12, d);
+    }
+    state.ny = nys[state.stage] ?? -2;
     nx = 0;
-    // Leave the screen faster than the gap so the product never pokes out around it.
-    const a = Math.abs(state.ny);
-    ny = a <= 0.6 ? state.ny : Math.sign(state.ny) * (0.6 + (a - 0.6) * 2);
+    ny = state.ny;
   } else {
     const lean = 0.03 * (1 - anchorBlend);
     state.anchorNy = state.anchorNy === undefined ? story.anchor.ny : damp(state.anchorNy, story.anchor.ny, 16, d);

@@ -7,6 +7,9 @@ export const story = {
   // Phones/tablets: the open gap (data-stage) nearest the middle of the screen, and where its
   // center is vertically in canvas space (+1 top .. -1 bottom; beyond that is off-screen).
   stage: { index: -1, ny: -2 },
+  // The same, for every gap in page order (so the pouch can finish leaving one gap while the
+  // next one is already nearer the middle).
+  stageNys: [],
   // Desktop: where the pre-order stage (the last data-stage, beside the reservation card) is,
   // vertically in canvas space. The pouch docks here for its final shot.
   anchor: { ny: 0 },

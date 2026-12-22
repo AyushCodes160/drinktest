@@ -41,6 +41,7 @@ export default function useStoryTracker() {
       let best = -1;
       let bestDist = Infinity;
       let bestCenter = 0;
+      story.stageNys = stages.map((st) => Math.max(-2, Math.min(2, 1 - (2 * (st.top + st.height / 2 - y)) / h)));
       stages.forEach((st, i) => {
         const center = st.top + st.height / 2 - y;
         const dist = Math.abs(center - window.innerHeight / 2);

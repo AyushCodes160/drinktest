@@ -211,7 +211,7 @@ export default function PouchStory({ tier, reducedMotion }) {
   const shadow = useRef();
   const mark = useRef();
   const compact = tier !== 'desktop';
-  const k = useRef({ s: 0, stage: -1, ny: -2, px: 0, py: 0, vel: 0 });
+  const k = useRef({ s: 0, stage: -1, ny: -2, px: 0, py: 0, vel: 0, vis: 1, size: layoutAt(tier, 0).scale });
   const target = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, rawDelta) => {
@@ -247,7 +247,11 @@ export default function PouchStory({ tier, reducedMotion }) {
     easing.damp(cur, 'vel', compact && !reducedMotion ? flick : 0, 0.22, d);
     const drag = clamp(cur.vel * 0.07, -0.2, 0.2);
 
-    easing.damp(spin.current.rotation, 'y', pose.turn + sway + cur.px * 0.22 + drag * 0.6 - (1 - intro) * 2.2, 0.3, d);
+    // Phones/tablets: how present the pouch is in its gap (see placeCamera). It turns in as it grows.
+    const vis = compact ? cur.vis : 1;
+    const turnIn = reducedMotion ? 0 : (1 - intro) * 2.2 + (1 - vis) * 1.4;
+
+    easing.damp(spin.current.rotation, 'y', pose.turn + sway + cur.px * 0.22 + drag * 0.6 - turnIn, 0.3, d);
     easing.damp(lean.current.rotation, 'z', pose.tilt + Math.sin(t * 0.8) * 0.02 * still, 0.3, d);
     easing.damp(lean.current.rotation, 'x', pose.pitch - cur.py * 0.12 - drag, 0.3, d);
     lean.current.position.y = bob - (1 - intro) * 0.9;
@@ -263,13 +267,17 @@ export default function PouchStory({ tier, reducedMotion }) {
     }
 
     const L = layoutAt(tier, s);
-    easing.damp3(model.current.scale, L.scale * (0.84 + 0.16 * intro), 0.3, d);
+    // Presence scales directly (not damped again): it is already smoothed and must track the gap.
+    easing.damp(cur, 'size', L.scale * (0.84 + 0.16 * intro), 0.3, d);
+    const shown = Math.max(0.001, cur.size * (compact ? ease.inOut(vis) : 1));
+    model.current.scale.setScalar(shown);
+    model.current.visible = shown > 0.01;
     placeCamera({
       camera, size, tier, layout: L, cam: cameraAt(s), t, d, target, state: cur,
       targetY: 0,
       anchorBlend: tier === 'desktop' ? ease.inOut(seg(s, [2.75, 3.0])) : 0,
     });
-    story.settling = intro < 1 || Math.abs(cur.s - story.s) > 0.002 || Math.abs(cur.ny - story.stage.ny) > 0.01 || Math.abs(cur.vel) > 0.01;
+    story.settling = intro < 1 || (compact && cur.stage !== story.stage.index) || Math.abs(cur.s - story.s) > 0.002 || Math.abs(cur.ny - story.stage.ny) > 0.01 || Math.abs(cur.vel) > 0.01;
   });
 
   return (
