@@ -47,8 +47,9 @@ export function placeCamera({ camera, size, tier, layout, cam, targetY, d, state
         state.vis = 0;
       }
     } else {
-      // Full size while the gap's centre is in the middle 70% of the screen, gone by 93%.
-      const edge = Math.min(1, Math.max(0, (Math.abs(at) - 0.35) / 0.58));
+      // Fully there while the gap's centre is in the middle 90% of the screen, gone as it
+      // reaches the edge (by then the gap itself is mostly off-screen).
+      const edge = Math.min(1, Math.max(0, (Math.abs(at) - 0.45) / 0.55));
       state.vis = damp(state.vis, 1 - edge * edge * (3 - 2 * edge), 12, d);
     }
     state.ny = nys[state.stage] ?? -2;

@@ -269,9 +269,12 @@ export default function PouchStory({ tier, reducedMotion }) {
     const L = layoutAt(tier, s);
     // Presence scales directly (not damped again): it is already smoothed and must track the gap.
     easing.damp(cur, 'size', L.scale * (0.84 + 0.16 * intro), 0.3, d);
-    const shown = Math.max(0.001, cur.size * (compact ? ease.inOut(vis) : 1));
-    model.current.scale.setScalar(shown);
-    model.current.visible = shown > 0.01;
+    // Phones/tablets: it fades (the whole canvas, so no half-transparent pouch sorting issues)
+    // and only shrinks a little, so it never passes through a tiny speck.
+    const v = ease.inOut(vis);
+    model.current.scale.setScalar(cur.size * (compact ? 0.8 + 0.2 * v : 1));
+    model.current.visible = !compact || v > 0.01;
+    state.gl.domElement.style.opacity = compact ? v.toFixed(3) : '';
     placeCamera({
       camera, size, tier, layout: L, cam: cameraAt(s), t, d, target, state: cur,
       targetY: 0,

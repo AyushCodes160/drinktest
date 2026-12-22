@@ -40,7 +40,7 @@ export default function Hero() {
               postmark (drawn in the 3D scene behind the page). */}
           <div aria-hidden="true" data-stage className="h-[40svh] lg:hidden" />
 
-          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2} className="mx-auto mt-2 max-w-[31rem] text-base leading-relaxed text-muted sm:text-lg lg:mx-0 lg:mt-7">
+          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2} className="mx-auto mt-2 max-w-[31rem] text-base leading-relaxed text-pretty text-muted sm:text-lg lg:mx-0 lg:mt-7">
             Rich chocolate ice cream made with milk, cream and real cocoa, in one {POUCH.size} pouch. Enough to be a
             proper treat. Never so much that it stops being one.
           </motion.p>

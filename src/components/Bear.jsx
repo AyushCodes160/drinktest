@@ -37,8 +37,8 @@ export default function Bear() {
           <motion.div style={{ y: bearY }} className="text-gold">
             <Mascot height={340} className="h-[260px] w-auto sm:h-[340px]" />
           </motion.div>
-          <motion.div style={{ y: sealY }} className="absolute -right-8 -bottom-6 sm:-right-14">
-            <Seal size={phone ? 104 : 120} tone="gold" />
+          <motion.div style={{ y: sealY }} className="absolute -right-[4.5rem] -bottom-2 sm:-right-14 sm:-bottom-6">
+            <Seal size={phone ? 92 : 120} tone="gold" />
           </motion.div>
         </Rise>
 
