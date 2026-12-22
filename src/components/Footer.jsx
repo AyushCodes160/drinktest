@@ -17,9 +17,9 @@ export default function Footer({ home = '' }) {
             <Logo href={`${home}#top`} className="text-gold" />
             <p className="mt-4 max-w-xs text-sm text-gold-soft/70">{PRODUCT}, simply enough.</p>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-14 gap-y-3 text-sm">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-0 text-sm sm:gap-x-14 md:gap-y-3">
             {[...NAV_LINKS.map((l) => ({ ...l, href: `${home}${l.href}` })), { label: 'Pre-order', href: `${home}#reserve` }, ...legal].map((l) => (
-              <a key={l.label} href={l.href} className="caps text-[11.5px] text-gold-soft/75 transition-colors hover:text-gold">{l.label}</a>
+              <a key={l.label} href={l.href} className="caps py-3 text-[11.5px] text-gold-soft/75 transition-colors hover:text-gold active:text-gold md:-my-2 md:py-2">{l.label}</a>
             ))}
           </nav>
         </div>
@@ -29,7 +29,7 @@ export default function Footer({ home = '' }) {
         {BRAND}
       </p>
       <div className="relative border-t border-gold/15">
-        <p className="mx-auto max-w-7xl px-5 py-5 text-xs text-gold-soft/60 md:px-8">© {YEAR} {BRAND}. All rights reserved.</p>
+        <p className="mx-auto max-w-7xl px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-gold-soft/60 md:px-8">© {YEAR} {BRAND}. All rights reserved.</p>
       </div>
     </footer>
   );

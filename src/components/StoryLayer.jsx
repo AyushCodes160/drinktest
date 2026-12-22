@@ -3,6 +3,7 @@ import { useReducedMotion } from 'framer-motion';
 import useMediaQuery, { hasWebGL } from '../hooks/useMediaQuery';
 import useStoryTracker from '../hooks/useStoryTracker';
 import SceneLoader from './SceneLoader';
+import { story } from '../three/story';
 
 // three.js + R3F load in their own chunk after first paint.
 const StoryScene = lazy(() => import('../three/StoryScene'));
@@ -24,7 +25,10 @@ export default function StoryLayer() {
   const [assets, setAssets] = useState(0);
   const [ready, setReady] = useState(!webgl);
   const onProgress = useCallback((p) => setAssets(30 + p * 0.6), []);
-  const onReady = useCallback(() => setReady(true), []);
+  const onReady = useCallback(() => {
+    story.readyAt = performance.now();
+    setReady(true);
+  }, []);
   useEffect(() => {
     if (ready) return undefined;
     const id = setInterval(() => setCreep((c) => Math.min(30, c + 1.5)), 60);
@@ -47,6 +51,7 @@ export default function StoryLayer() {
           scene reports ready, then fades in, so nothing pops or flashes untextured.
           touch-none + pointer-events-none: taps and swipes always go to the page. */}
       <div
+        data-scene-layer
         className={`pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh touch-none transition-opacity duration-700 ${
           ready ? (tier === 'desktop' ? 'opacity-100' : 'opacity-90') : 'opacity-0'
         }`}

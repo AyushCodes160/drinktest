@@ -10,6 +10,14 @@ export const story = {
   // Desktop: where the pre-order stage (the last data-stage, beside the reservation card) is,
   // vertically in canvas space. The pouch docks here for its final shot.
   anchor: { ny: 0 },
+  // Scroll speed (px/ms, + = down) and when the page last scrolled; phones/tablets lean the
+  // pouch into fast scrolls.
+  vel: 0,
+  scrolledAt: 0,
+  // When the scene finished loading (performance.now()), for the phone/tablet entrance.
+  readyAt: 0,
+  // Set by the scene while the pouch is still easing toward where the scroll says it should be.
+  settling: true,
 };
 
 // Plain math (no three.js import) so the page's scroll tracker stays out of the 3D bundle.
@@ -81,12 +89,12 @@ const LAYOUTS = {
     { s: 3.0, nx: 0.4, ny: -0.04, scale: 0.92 }, // beside the reservation card (vertical comes from the anchor)
   ],
   tablet: [
-    { s: 0, nx: 0.0, ny: -0.6, scale: 0.56 },
-    { s: 3.0, nx: 0.0, ny: -0.6, scale: 0.56 },
+    { s: 0, nx: 0.0, ny: -0.6, scale: 0.64 },
+    { s: 3.0, nx: 0.0, ny: -0.6, scale: 0.64 },
   ],
   mobile: [
-    { s: 0, nx: 0.0, ny: -0.6, scale: 0.6 },
-    { s: 3.0, nx: 0.0, ny: -0.6, scale: 0.6 },
+    { s: 0, nx: 0.0, ny: -0.6, scale: 0.7 },
+    { s: 3.0, nx: 0.0, ny: -0.6, scale: 0.7 },
   ],
 };
 export const layoutAt = (tier, s) => interpolate(LAYOUTS[tier], s);

@@ -16,6 +16,7 @@ npm run build    # production build in dist/
 - **Scroll story:** sections marked `data-story="0..3"` are the waypoints (hero, why "enough", ingredients, pre-order). The pouch's pose (`POSE`: turn, tilt, pitch), the camera path and per-device `LAYOUTS` live in `src/three/story.js`. On phones/tablets the pouch docks into the page's open gaps (`data-stage`); on desktop it lands beside the pre-order card.
 - **Pouch:** `src/three/PouchStory.jsx` builds the pillow-pouch shape; `src/three/pouchArt.js` redraws the front and back artwork on canvases (colour plus a roughness/metalness map for the gold foil). Product facts, ingredients and packs come from `src/config.js`.
 - **Pre-orders:** see [Pre-orders](#pre-orders) below
+- **Phones (under 768px):** the pouch sits on a printed postmark (drawn in the 3D scene, phones and tablets only), rises in once the scene loads and leans into fast scrolls. The "enough" cards are a swipe rail, the ingredients an accordion (under 640px), the menu a full-screen sheet, and a pre-order bar (`src/components/MobileReserveBar.jsx`) appears once the hero's button scrolls away. Phones and tablets render the 3D scene only while the pouch is on screen.
 
 ## Pre-orders
 

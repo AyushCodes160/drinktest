@@ -11,6 +11,7 @@ import Bear from './components/Bear';
 import Reviews from './components/Reviews';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
+import MobileReserveBar from './components/MobileReserveBar';
 import { SHOW_REVIEWS } from './config';
 import useSmoothScroll from './hooks/useSmoothScroll';
 import useStartAtTop from './hooks/useStartAtTop';
@@ -39,6 +40,7 @@ export default function App() {
         <FinalCTA />
       </main>
       <Footer />
+      <MobileReserveBar />
       <Analytics />
     </MotionConfig>
   );

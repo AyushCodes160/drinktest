@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { easing } from 'maath';
-import { cameraAt, layoutAt, poseAt, seg, ease, story } from './story';
+import { cameraAt, clamp, layoutAt, poseAt, seg, ease, story } from './story';
 import { placeCamera } from './cameraRig';
 import { ART_H, ART_W, CRIMP, FIN_U, POUCH_FONTS, POUCH_L, POUCH_W, drawBack, drawFront } from './pouchArt';
 
@@ -115,6 +115,82 @@ function GroundShadow({ y }) {
   );
 }
 
+// Phones/tablets: a printed postmark behind the pouch (a paper-toned disc, a dashed ring and
+// the brand around the edge), so the product sits on something instead of floating in a gap.
+// It lives in the scene, not the page, because the page is layered above the canvas.
+const MARK = 1024;
+const MARK_TEXT = 'SIMPLYNOGH · PREMIUM ICE CREAM · BATCH NO. 001 · ';
+function drawMark(ctx) {
+  const c = MARK / 2;
+  ctx.clearRect(0, 0, MARK, MARK);
+  ctx.fillStyle = '#e5dac6';
+  ctx.beginPath();
+  ctx.arc(c, c, 430, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(31,42,29,0.3)';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([16, 13]);
+  ctx.beginPath();
+  ctx.arc(c, c, 492, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.strokeStyle = 'rgba(31,42,29,0.16)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(c, c, 338, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Ring text, spaced to fill exactly one lap.
+  ctx.font = '500 semi-expanded 36px Archivo';
+  ctx.fillStyle = 'rgba(51,36,28,0.5)';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const chars = [...MARK_TEXT];
+  const widths = chars.map((ch) => ctx.measureText(ch).width);
+  const total = widths.reduce((a, b) => a + b, 0);
+  const r = 386;
+  const gap = (Math.PI * 2 * r - total) / chars.length;
+  let a = -Math.PI / 2;
+  chars.forEach((ch, i) => {
+    const half = (widths[i] + gap) / 2 / r;
+    a += half;
+    ctx.save();
+    ctx.translate(c + Math.cos(a) * r, c + Math.sin(a) * r);
+    ctx.rotate(a + Math.PI / 2);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+    a += half;
+  });
+}
+
+function Postmark({ markRef }) {
+  const texture = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = MARK;
+    drawMark(canvas.getContext('2d'));
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, []);
+  useEffect(() => {
+    let alive = true;
+    document.fonts?.load(POUCH_FONTS[0]).then(() => {
+      if (!alive) return;
+      drawMark(texture.image.getContext('2d'));
+      texture.needsUpdate = true;
+    }).catch(() => {});
+    return () => { alive = false; texture.dispose(); };
+  }, [texture]);
+  return (
+    <mesh ref={markRef} position={[0, 0, -1.1]} renderOrder={-1}>
+      <planeGeometry args={[3.5, 3.5]} />
+      {/* Untoned, so the disc matches the page's paper colours exactly */}
+      <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} />
+    </mesh>
+  );
+}
+
 export default function PouchStory({ tier, reducedMotion }) {
   const camera = useThree((s) => s.camera);
   const size = useThree((s) => s.size);
@@ -133,13 +209,19 @@ export default function PouchStory({ tier, reducedMotion }) {
   const lean = useRef();
   const spin = useRef();
   const shadow = useRef();
-  const k = useRef({ s: 0, stage: -1, ny: -2, px: 0, py: 0 });
+  const mark = useRef();
+  const compact = tier !== 'desktop';
+  const k = useRef({ s: 0, stage: -1, ny: -2, px: 0, py: 0, vel: 0 });
   const target = useMemo(() => new THREE.Vector3(), []);
 
   useFrame((state, rawDelta) => {
     const d = Math.min(rawDelta, 0.05);
     const t = state.clock.elapsedTime;
     const cur = k.current;
+
+    // Phones/tablets render on demand and pause while the pouch is off-screen; coming back
+    // after a pause, jump to the current scroll instead of replaying the whole turn.
+    if (rawDelta > 0.25) cur.s = story.s;
 
     // The story position follows the scroll through a critically damped spring, so the pouch
     // trails the scrollbar slightly and eases to rest instead of stopping dead.
@@ -157,26 +239,42 @@ export default function PouchStory({ tier, reducedMotion }) {
     const bob = Math.sin(t * 1.05) * 0.07 * still;
     const sway = Math.sin(t * 0.6) * 0.06 * still;
 
-    easing.damp(spin.current.rotation, 'y', pose.turn + sway + cur.px * 0.22, 0.3, d);
+    // Phones/tablets: an entrance once the scene is revealed (rise, settle and a half turn
+    // into place), and a lean into fast scrolls, as if the pouch had a little weight.
+    const now = performance.now();
+    const intro = !compact || reducedMotion ? 1 : ease.outCubic(clamp((now - story.readyAt - 120) / 1700, 0, 1));
+    const flick = now - story.scrolledAt < 110 ? story.vel : 0;
+    easing.damp(cur, 'vel', compact && !reducedMotion ? flick : 0, 0.22, d);
+    const drag = clamp(cur.vel * 0.07, -0.2, 0.2);
+
+    easing.damp(spin.current.rotation, 'y', pose.turn + sway + cur.px * 0.22 + drag * 0.6 - (1 - intro) * 2.2, 0.3, d);
     easing.damp(lean.current.rotation, 'z', pose.tilt + Math.sin(t * 0.8) * 0.02 * still, 0.3, d);
-    easing.damp(lean.current.rotation, 'x', pose.pitch - cur.py * 0.12, 0.3, d);
-    lean.current.position.y = bob;
+    easing.damp(lean.current.rotation, 'x', pose.pitch - cur.py * 0.12 - drag, 0.3, d);
+    lean.current.position.y = bob - (1 - intro) * 0.9;
     if (shadow.current) {
       const sc = 1 - bob * 1.2; // the shadow tightens as the pouch dips
       shadow.current.scale.set(sc, 1, sc);
     }
 
+    if (mark.current) {
+      mark.current.rotation.z -= d * 0.06 * still;
+      mark.current.scale.setScalar(0.7 + 0.3 * intro);
+      mark.current.material.opacity = intro;
+    }
+
     const L = layoutAt(tier, s);
-    easing.damp3(model.current.scale, L.scale, 0.3, d);
+    easing.damp3(model.current.scale, L.scale * (0.84 + 0.16 * intro), 0.3, d);
     placeCamera({
       camera, size, tier, layout: L, cam: cameraAt(s), t, d, target, state: cur,
       targetY: 0,
       anchorBlend: tier === 'desktop' ? ease.inOut(seg(s, [2.75, 3.0])) : 0,
     });
+    story.settling = intro < 1 || Math.abs(cur.s - story.s) > 0.002 || Math.abs(cur.ny - story.stage.ny) > 0.01 || Math.abs(cur.vel) > 0.01;
   });
 
   return (
     <group ref={model}>
+      {compact && <Postmark markRef={mark} />}
       <group ref={shadow}>
         <GroundShadow y={-POUCH_L / 2 - 0.42} />
       </group>

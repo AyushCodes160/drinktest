@@ -37,6 +37,9 @@
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
+    /* Taps get our own pressed states, not the grey browser flash */
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
   }
   /* No rubber-band bounce: overscroll on iOS/Android would yank the scroll position the
      3D story is driven by. */
@@ -52,6 +55,13 @@
   body {
     @apply bg-paper text-ink font-sans;
     overflow-x: clip;
+  }
+  /* Horizontal swipe rails (the "enough" cards on phones): no visible scrollbar */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
   ::selection {
     @apply bg-cocoa text-gold-soft;

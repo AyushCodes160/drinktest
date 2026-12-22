@@ -60,13 +60,13 @@ export default function FinalCTA() {
   }
 
   return (
-    <section data-story="3" className="relative overflow-hidden px-5 py-24 md:px-8 md:py-36">
+    <section data-story="3" className="relative overflow-hidden px-4 py-20 sm:px-5 sm:py-24 md:px-8 md:py-36">
       <div className="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         {/* Pre-order links land on this card (not the section), so the whole stamp is in view.
             scroll-mt-32 = header height plus the 16px the card rises as it fades in. */}
-        <Rise id="reserve" className="stamp relative scroll-mt-32 px-6 py-10 sm:px-10 sm:py-12 md:px-12" style={{ '--r': '7px' }}>
+        <Rise id="reserve" className="stamp relative scroll-mt-32 px-5 py-9 sm:px-10 sm:py-12 md:px-12" style={{ '--r': '7px' }}>
           <SectionHeading number={BATCH} eyebrow="First batch, limited run" title={['Reserve the', 'first batch']} />
-          <p className="mt-5 max-w-md text-muted">
+          <p className="mt-5 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
             Batch No. {BATCH} ships at launch. Reserve a box today: nothing is charged now, and you get {OFF} off your first order.
           </p>
 
@@ -96,7 +96,7 @@ export default function FinalCTA() {
                     {PREORDER.packs.map((p) => (
                       <label
                         key={p.id}
-                        className={`relative cursor-pointer rounded-[4px] border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-stamp ${
+                        className={`relative cursor-pointer rounded-[4px] border p-4 transition-[border-color,background-color,transform] active:scale-[0.99] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-stamp ${
                           pack === p.id ? 'border-ink bg-paper' : 'border-ink/15 hover:border-ink/40'
                         }`}
                       >
@@ -128,12 +128,12 @@ export default function FinalCTA() {
                     onChange={(e) => { setEmail(e.target.value); if (state === 'error') setState('idle'); }}
                     aria-invalid={state === 'error'}
                     aria-describedby={state === 'error' ? 'email-error' : undefined}
-                    className="h-12 w-full min-w-0 rounded-[6px] sm:flex-1 border border-ink/20 bg-paper px-4 text-base text-ink transition-colors placeholder:text-ink/40 focus:border-ink/60"
+                    className="h-14 w-full min-w-0 rounded-[6px] sm:h-12 sm:flex-1 border border-ink/20 bg-paper px-4 text-base text-ink transition-colors placeholder:text-ink/40 focus:border-ink/60"
                   />
                   <button
                     type="submit"
                     disabled={state === 'loading'}
-                    className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-[6px] bg-cocoa px-6 text-[13px] font-semibold tracking-[0.14em] text-card uppercase transition-[background-color,transform] duration-200 hover:bg-cocoa-deep active:scale-[0.98] disabled:opacity-70"
+                    className="group inline-flex h-14 items-center justify-center gap-2.5 rounded-[6px] bg-cocoa px-6 sm:h-12 text-[13px] font-semibold tracking-[0.14em] text-card uppercase transition-[background-color,transform] duration-200 hover:bg-cocoa-deep active:scale-[0.98] disabled:opacity-70"
                   >
                     {state === 'loading' ? (
                       <Loader2 size={16} className="animate-spin" aria-label="Saving" />

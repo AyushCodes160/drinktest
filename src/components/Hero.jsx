@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
 import Button from './ui/Button';
 import Seal from './ui/Seal';
 import { RevealLines } from './ui/Reveal';
@@ -18,7 +19,7 @@ const facts = [
 
 export default function Hero() {
   return (
-    <section data-story="0" className="relative flex min-h-[100svh] items-start overflow-hidden pt-32 pb-10 lg:items-center lg:pt-28 lg:pb-16">
+    <section data-story="0" className="relative flex min-h-[100svh] items-start overflow-hidden pt-[7.5rem] pb-10 sm:pt-32 lg:items-center lg:pt-28 lg:pb-16">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-5 md:px-8 lg:grid-cols-[1.08fr_1fr]">
         <div className="text-legible relative z-10 text-center lg:text-left">
           <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0} className="flex items-baseline justify-center gap-3 text-xs lg:justify-start">
@@ -31,23 +32,31 @@ export default function Hero() {
             inView={false}
             delay={0.15}
             lines={['Ice cream,', 'simply', 'enough.']}
-            className="font-wide mt-5 text-[2.9rem] leading-[0.95] font-medium uppercase sm:text-[4.4rem] lg:text-[4.3rem] xl:text-[4.9rem]"
+            // Phones: sized to the screen so "Ice cream," always holds one line, even at 320px.
+            className="font-wide mt-4 text-[clamp(2.1rem,11vw,2.9rem)] leading-[0.95] font-medium uppercase sm:mt-5 sm:text-[4.4rem] lg:text-[4.3rem] xl:text-[4.9rem]"
           />
 
-          {/* Phones/tablets: the pouch floats here, between the headline and the copy */}
-          <div aria-hidden="true" data-stage className="h-[34svh] md:h-[38svh] lg:hidden" />
+          {/* Phones/tablets: the pouch floats here, between the headline and the copy, on its
+              postmark (drawn in the 3D scene behind the page). */}
+          <div aria-hidden="true" data-stage className="h-[40svh] lg:hidden" />
 
-          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2} className="mx-auto mt-2 max-w-[31rem] lg:mt-7 text-lg leading-relaxed text-muted lg:mx-0">
+          <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2} className="mx-auto mt-2 max-w-[31rem] text-base leading-relaxed text-muted sm:text-lg lg:mx-0 lg:mt-7">
             Rich chocolate ice cream made with milk, cream and real cocoa, in one {POUCH.size} pouch. Enough to be a
             proper treat. Never so much that it stops being one.
           </motion.p>
 
-          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <Button href="#reserve" arrow>Reserve the first batch</Button>
-            <Button href="#ingredients" variant="outline">What's inside</Button>
+          <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="mt-7 flex flex-col items-center gap-1 sm:mt-9 sm:flex-row sm:justify-center sm:gap-3 lg:justify-start">
+            <Button href="#reserve" arrow className="h-14 w-full max-w-sm sm:h-12 sm:w-auto">Reserve the first batch</Button>
+            <span className="hidden sm:contents">
+              <Button href="#ingredients" variant="outline">What's inside</Button>
+            </span>
+            {/* Phones: the second action is a quiet text link under the main one */}
+            <a href="#ingredients" className="caps inline-flex h-11 items-center gap-2 text-[11.5px] text-ink/70 active:text-ink sm:hidden">
+              What's inside <ArrowDown size={14} aria-hidden="true" />
+            </a>
           </motion.div>
 
-          <motion.dl variants={fadeUp} initial="hidden" animate="show" custom={4} className="mx-auto mt-12 grid max-w-lg grid-cols-3 border-y border-ink/70 lg:mx-0">
+          <motion.dl variants={fadeUp} initial="hidden" animate="show" custom={4} className="mx-auto mt-8 grid sm:mt-12 max-w-lg grid-cols-3 border-y border-ink/70 lg:mx-0">
             {facts.map((f) => (
               <div key={f.label} className="flex flex-col-reverse justify-end border-r border-line px-3 py-4 text-left last:border-r-0 first:pl-0">
                 <dt className="mt-1 text-[11px] leading-snug text-muted">{f.label}</dt>
@@ -68,14 +77,6 @@ export default function Hero() {
           >
             <Seal size={128} />
           </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1.3 }}
-            className="absolute bottom-[4%] left-[6%] hidden max-w-[13rem] font-mono text-[13px] leading-snug text-stamp lg:block"
-          >
-            fig. 1 — the pouch. Slim enough for a pocket, cold enough to need gloves.
-          </motion.p>
         </div>
       </div>
     </section>

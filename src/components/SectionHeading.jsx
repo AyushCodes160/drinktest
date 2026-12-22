@@ -16,9 +16,9 @@ export default function SectionHeading({ number, eyebrow, title, subtitle, align
       )}
       <RevealLines
         lines={lines}
-        className="font-wide mt-4 text-[2.1rem] leading-[1.02] font-medium uppercase sm:text-[2.9rem] lg:text-[3.4rem]"
+        className="font-wide mt-4 text-[clamp(1.7rem,8.2vw,2.1rem)] leading-[1.02] font-medium uppercase sm:text-[2.9rem] lg:text-[3.4rem]"
       />
-      {subtitle && <Rise as="p" i={1} className={`mt-5 max-w-xl text-lg leading-relaxed ${sub}`}>{subtitle}</Rise>}
+      {subtitle && <Rise as="p" i={1} className={`mt-5 max-w-xl text-base leading-relaxed sm:text-lg ${sub}`}>{subtitle}</Rise>}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Canvas, useThree } from '@react-three/fiber';
 import { Preload, useProgress } from '@react-three/drei';
 import PouchStory from './PouchStory';
 import { POUCH_FONTS } from './pouchArt';
+import { story } from './story';
 import { PouchStudio } from './Studio';
 
 const QUALITY = {
@@ -43,6 +44,21 @@ function SceneReady({ onReady }) {
   return null;
 }
 
+// Phones/tablets render on demand: a frame whenever the pouch's gap is on (or near) the screen
+// or the pouch is still moving, and nothing at all while the reader is in copy-only sections.
+// Saves battery on mid-range phones without changing what's on screen.
+function DemandDriver() {
+  const invalidate = useThree((s) => s.invalidate);
+  useEffect(() => {
+    let frame = requestAnimationFrame(function tick() {
+      if (Math.abs(story.stage.ny) < 1.7 || story.settling) invalidate();
+      frame = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [invalidate]);
+  return null;
+}
+
 // The fixed 3D layer behind the page: the Simplynogh pouch, lit by a soft studio environment.
 export default function StoryScene({ tier = 'desktop', reducedMotion = false, onProgress, onReady }) {
   const q = QUALITY[tier];
@@ -55,7 +71,9 @@ export default function StoryScene({ tier = 'desktop', reducedMotion = false, on
       // Resize instantly (rotation, window drags) so the aspect never lags behind the canvas.
       resize={{ scroll: false, debounce: 0 }}
       style={{ pointerEvents: 'none' }}
+      frameloop={tier === 'desktop' ? 'always' : 'demand'}
     >
+      {tier !== 'desktop' && <DemandDriver />}
       <PouchStudio />
       <LoadProgress onProgress={onProgress} />
       <Suspense fallback={null}>

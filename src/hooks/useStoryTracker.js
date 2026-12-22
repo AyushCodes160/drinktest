@@ -10,11 +10,26 @@ export default function useStoryTracker() {
     let marks = [0];
     let stages = []; // { top, height } in page coordinates
 
-    // The canvas is sized to the large viewport, so convert against its real height.
-    const canvasHeight = () => document.querySelector('canvas')?.clientHeight || window.innerHeight;
+    // The canvas is sized to the large viewport, so convert against its layer's height. (Not the
+    // <canvas> itself: until three.js sizes it, a canvas is 150px tall, which would park the
+    // pouch off-screen until the first scroll.)
+    const canvasHeight = () => document.querySelector('[data-scene-layer]')?.clientHeight || window.innerHeight;
+
+    let lastY = window.scrollY;
+    let lastT = performance.now();
 
     const update = () => {
       const y = window.scrollY;
+      const now = performance.now();
+      const dt = now - lastT;
+      if (dt > 0 && y !== lastY) {
+        // Smooth the raw speed a little; scroll events arrive unevenly on phones.
+        const v = Math.max(-6, Math.min(6, (y - lastY) / dt));
+        story.vel = dt > 120 ? v : story.vel * 0.6 + v * 0.4;
+        story.scrolledAt = now;
+      }
+      lastY = y;
+      lastT = now;
       let s = 0;
       for (let i = 0; i < marks.length - 1; i++) {
         if (y >= marks[i]) s = i + Math.min(1, (y - marks[i]) / Math.max(1, marks[i + 1] - marks[i]));

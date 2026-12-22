@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Lenis from 'lenis';
+import { lenisRef } from './lenis';
 
 // Inertial smooth scrolling for the whole page. It drives the native scroll position,
 // so Framer Motion's useScroll and CSS position: sticky keep working unchanged.
@@ -15,6 +16,7 @@ export default function useSmoothScroll() {
       // Ignore input while the 3D scene is still loading (the page is held at the top).
       prevent: () => document.documentElement.classList.contains('is-loading'),
     });
+    lenisRef.current = lenis;
     let frame = requestAnimationFrame(function raf(time) {
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
@@ -23,6 +25,7 @@ export default function useSmoothScroll() {
     return () => {
       cancelAnimationFrame(frame);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 }

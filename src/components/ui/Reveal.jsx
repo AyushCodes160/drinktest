@@ -18,7 +18,7 @@ export function RevealLines({ lines, as = 'h2', className = '', delay = 0, inVie
     <Tag className={className} {...trigger}>
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
-          <motion.span className="block" variants={lineVariants} custom={delay + i * 0.09}>
+          <motion.span className="block [text-wrap:balance]" variants={lineVariants} custom={delay + i * 0.09}>
             {line}
           </motion.span>
         </span>
