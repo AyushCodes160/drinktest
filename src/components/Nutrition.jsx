@@ -48,7 +48,7 @@ function Tip({ children }) {
 
 export default function Nutrition() {
   return (
-    <section id="nutrition" className="relative z-10 scroll-mt-28 bg-paper py-20 sm:py-24 md:py-36">
+    <section id="nutrition" className="relative z-10 scroll-mt-28 bg-paper pt-6 pb-20 sm:py-24 md:py-36">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
           number="04"
@@ -128,10 +128,10 @@ export default function Nutrition() {
               How much of a day&rsquo;s recommended intake one serving covers.
             </p>
 
-            <ul className="mt-7 space-y-3.5">
+            <ul className="mt-6 space-y-2.5 sm:mt-7 sm:space-y-3.5">
               {DAILY.map((n) => (
                 <li key={n.name}>
-                  <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                  <div className="flex items-baseline justify-between gap-3 text-[13.5px] sm:text-[14px]">
                     <span>
                       {n.name} <span className="text-muted tabular-nums">· {n.amount}</span>
                     </span>
@@ -140,7 +140,7 @@ export default function Nutrition() {
                       {n.basis && <span className="ml-1 font-mono text-[11px] font-normal text-ink/55">{n.basis}</span>}
                     </span>
                   </div>
-                  <div className="group relative mt-1.5 h-2 rounded-[4px] bg-ink/8">
+                  <div className="group relative mt-1 h-2 rounded-[4px] bg-ink/8 sm:mt-1.5">
                     <span className="absolute inset-y-0 left-0 rounded-[4px] bg-cocoa" style={{ width: `${Math.min(n.pct, 100)}%` }} />
                     <Tip>{n.name}: {n.amount}, {n.dv} of daily {n.basis === 'AI' ? 'adequate intake' : n.micro ? 'RDA' : 'value'}</Tip>
                   </div>
