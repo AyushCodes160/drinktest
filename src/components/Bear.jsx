@@ -6,11 +6,11 @@ import Mascot from '../brand/Mascot';
 import Seal from './ui/Seal';
 import SectionHeading from './SectionHeading';
 import { Rise } from './ui/Reveal';
-import { BRAND, INGREDIENTS, POUCH } from '../config';
+import { BRAND } from '../config';
 
 const promises = [
-  `All ${INGREDIENTS.length} ingredients listed and explained, here and on the pouch`,
-  `One ${POUCH.size} serve per pouch, nothing to portion`,
+  'Every ingredient explained in plain words',
+  'Nutrition per serving printed on the back of every pouch',
   'Reserve now, nothing to pay until launch',
 ];
 
@@ -32,7 +32,7 @@ export default function Bear() {
         <Rise className="relative mx-auto grid place-items-center">
           {/* Phones: the note sits above the bear; from sm up it hangs off the top-left corner */}
           <p className="mb-5 -rotate-3 text-center font-mono text-[13px] leading-snug text-[#e8735f] sm:absolute sm:-top-2 sm:-left-16 sm:mb-0 sm:max-w-[9rem] sm:-rotate-6 sm:text-left">
-            one bar. not the whole box.
+            one serving. one whole meal.
           </p>
           <motion.div style={{ y: bearY }} className="text-gold">
             <Mascot height={340} className="h-[260px] w-auto sm:h-[340px]" />
@@ -45,13 +45,13 @@ export default function Bear() {
         <div>
           <SectionHeading
             tone="gold"
-            number="04"
+            number="05"
             eyebrow="Meet the bear"
-            title={['It takes one bar.', 'Never the', 'whole box.']}
+            title={['Eat properly.', 'Then get on', 'with your day.']}
           />
           <Rise as="p" i={1} className="mt-6 max-w-xl text-lg leading-relaxed text-gold-soft/85">
-            Our bear is the whole idea in one drawing: take the good thing, enjoy it properly, leave the rest for
-            tomorrow. That's what {BRAND} means to us. Proper ice cream, in a portion that leaves you happy, not heavy.
+            Our bear is the whole idea in one drawing: take what you need, enjoy it, get on with things. That's{' '}
+            {BRAND}: a proper meal for the days there's no time to make one.
           </Rise>
           <ul className="mt-10 border-t border-gold/25">
             {promises.map((p, i) => (

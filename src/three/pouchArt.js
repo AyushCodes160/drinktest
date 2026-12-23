@@ -1,13 +1,14 @@
 // The pouch artwork, redrawn as vector on a canvas so it stays sharp at any size. Follows the
-// packaging mock-up: chocolate wrapper, crimped ends, gold-foil bear and wordmark, and a cream
-// perforated stamp sticker. Each side is drawn twice: once in colour, once as a
+// Simplynogh packaging: chocolate wrapper, crimped ends, gold-foil bear, wordmark and "The
+// complete meal" in script on the front with a cream perforated stamp sticker; nutrition table
+// and instructions for use on the back. Each side is drawn twice: once in colour, once as a
 // roughness/metalness map (green = roughness, blue = metalness, as three.js reads them), so the
 // gold foil shines and the paper sticker stays matte.
-import { BATCH, BRAND, INGREDIENTS, POUCH, PRODUCT } from '../config';
+import { BATCH, BRAND, INGREDIENTS, NUTRITION, PRODUCT, SERVING } from '../config';
 import { drawMascot, MASCOT_H, MASCOT_W } from '../brand/mascotPath';
 
 // Fonts the artwork is drawn with. The canvases are redrawn once these are ready.
-export const POUCH_FONTS = ['500 semi-expanded 40px Archivo', '400 40px Archivo', '400 40px "Courier Prime"'];
+export const POUCH_FONTS = ['500 semi-expanded 40px Archivo', '400 40px Archivo', '700 40px Archivo', '400 40px "Courier Prime"', '600 40px Caveat'];
 
 // Pouch proportions (scene units) and the artwork canvas (1024 design units wide).
 export const POUCH_W = 1.24;
@@ -41,6 +42,7 @@ const RM = {
 };
 
 const wide = (weight, px, stretch = 'semi-expanded') => `${weight} ${stretch} ${px}px Archivo, "Arial", sans-serif`;
+const script = (px) => `600 ${px}px Caveat, "Brush Script MT", cursive`;
 const mono = (weight, px) => `${weight} ${px}px "Courier Prime", "Courier New", monospace`;
 
 function spaced(ctx, px) {
@@ -215,23 +217,21 @@ function drawSticker(ctx, x, y, w, h, map) {
   ctx.textAlign = 'left';
   line(r1b);
 
-  // Row 2: size
+  // Row 2: energy and protein
   ctx.fillStyle = ink;
   spaced(ctx, 4);
   ctx.font = wide(400, 28);
-  ctx.fillText(POUCH.size.toUpperCase(), L, r1b + 46);
+  ctx.fillText(`${SERVING.kcal}  ·  ${SERVING.protein} PROTEIN`.toUpperCase(), L, r1b + 46);
   line(r1b + 68);
 
-  // Row 3: ingredient count | storage
+  // Row 3: vitamins and minerals
   const r3 = r1b + 68;
   ctx.font = wide(400, 50, 'normal');
   spaced(ctx, 0);
-  ctx.fillText(String(INGREDIENTS.length), L, r3 + 64);
+  ctx.fillText(String(SERVING.micros), L, r3 + 64);
   spaced(ctx, 4);
-  ctx.font = wide(400, 26);
-  ctx.fillText('INGREDIENTS', L + 52, r3 + 60);
-  vline(split, r3, r3 + 92);
-  ctx.fillText(POUCH.storage.replace(' ', ''), split + 22, r3 + 60);
+  fitFont(ctx, 'VITAMINS & MINERALS', (sz) => wide(400, Math.min(sz, 26)), R - L - 70);
+  ctx.fillText('VITAMINS & MINERALS', L + 70, r3 + 60);
   line(r3 + 92);
 
   // Ingredient list and the seal
@@ -263,14 +263,12 @@ export function drawFront(ctx, map = false) {
   ctx.fillStyle = gold;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  spaced(ctx, 6);
-  fitFont(ctx, BRAND.toUpperCase(), (s) => wide(500, s), W * 0.7);
-  ctx.fillText(BRAND.toUpperCase(), W / 2 + 3, H * 0.312);
-  spaced(ctx, 9);
-  ctx.font = wide(600, 34);
-  ctx.fillText(PRODUCT.toUpperCase(), W / 2 + 4, H * 0.348);
+  spaced(ctx, 1);
+  fitFont(ctx, BRAND, (s) => wide(700, s, 'normal'), W * 0.72);
+  ctx.fillText(BRAND, W / 2, H * 0.312);
   spaced(ctx, 0);
-  ctx.fillRect(W / 2 - 34, H * 0.383, 68, 4);
+  ctx.font = script(96);
+  ctx.fillText(PRODUCT, W / 2, H * 0.358);
 
   drawSticker(ctx, W * 0.15, H * 0.71, W * 0.7, H * 0.18, map);
 }
@@ -317,17 +315,6 @@ function binIcon(ctx, cx, cy, s) {
   ctx.stroke();
 }
 
-function leafIcon(ctx, cx, cy, s) {
-  ctx.lineWidth = s * 0.08;
-  ctx.beginPath();
-  ctx.moveTo(cx - s * 0.4, cy + s * 0.4);
-  ctx.quadraticCurveTo(cx - s * 0.45, cy - s * 0.4, cx + s * 0.42, cy - s * 0.42);
-  ctx.quadraticCurveTo(cx + s * 0.4, cy + s * 0.42, cx - s * 0.4, cy + s * 0.4);
-  ctx.moveTo(cx - s * 0.4, cy + s * 0.4);
-  ctx.lineTo(cx + s * 0.15, cy - s * 0.15);
-  ctx.stroke();
-}
-
 export function drawBack(ctx, map = false) {
   const W = ART_W, H = ART_H;
   drawWrapper(ctx, map);
@@ -349,53 +336,69 @@ export function drawBack(ctx, map = false) {
   ctx.fillStyle = gold;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  spaced(ctx, 2);
-  fitFont(ctx, BRAND, (s) => wide(400, s), colW * 0.92);
-  ctx.fillText(BRAND, cx, H * 0.228);
-  spaced(ctx, 6);
-  ctx.font = wide(600, 24);
-  ctx.fillText(PRODUCT.toUpperCase(), cx + 3, H * 0.252);
+  spaced(ctx, 1);
+  fitFont(ctx, BRAND, (s) => wide(700, s, 'normal'), colW * 0.8);
+  ctx.fillText(BRAND, cx, H * 0.226);
   spaced(ctx, 0);
-  ctx.fillRect(cx - 26, H * 0.272, 52, 3);
+  ctx.font = script(52);
+  ctx.fillText(PRODUCT, cx, H * 0.252);
 
-  // Left-aligned copy column
+  // Nutrition table, per serving
   ctx.textAlign = 'left';
-  ctx.fillStyle = print;
-  ctx.font = wide(400, 27, 'normal');
-  let y = H * 0.322;
-  wrap(ctx, POUCH.blurb, colW).forEach((ln) => { ctx.fillText(ln, x0, y); y += 40; });
-  y += 40;
-  ctx.fillRect(x0, y, colW * 0.82, 2);
-  y += 64;
-
+  let y = H * 0.3;
   ctx.fillStyle = map ? RM.gold : COLOR.goldSoft;
   spaced(ctx, 2);
-  ctx.font = wide(700, 24);
-  ctx.fillText('INGREDIENTS:', x0, y);
+  ctx.font = wide(700, 22);
+  ctx.fillText('NUTRITION', x0, y);
+  ctx.textAlign = 'right';
+  ctx.font = wide(500, 17);
+  ctx.fillText('PER SERVING', x0 + colW, y);
   spaced(ctx, 0);
-  y += 40;
+  y += 22;
   ctx.fillStyle = print;
-  ctx.font = wide(400, 25, 'normal');
-  INGREDIENTS.forEach((ing, i) => {
-    ctx.fillText(`${ing.name}${i < INGREDIENTS.length - 1 ? ',' : '.'}`, x0, y);
+  ctx.fillRect(x0, y, colW, 3);
+  const amountX = x0 + colW * 0.76;
+  NUTRITION.forEach((n) => {
     y += 38;
+    ctx.fillStyle = print;
+    ctx.textAlign = 'left';
+    ctx.font = wide(n.sub ? 400 : 600, 21, 'normal');
+    ctx.fillText(n.name, x0 + (n.sub ? 22 : 0), y);
+    ctx.textAlign = 'right';
+    ctx.font = wide(400, 21, 'normal');
+    ctx.fillText(n.amount, amountX, y);
+    ctx.fillText(n.dv, x0 + colW, y);
+    ctx.fillRect(x0, y + 13, colW, 1);
   });
+  y += 13;
+  ctx.fillRect(x0, y, colW, 3);
 
-  y += 70;
-  ctx.strokeStyle = print;
-  ctx.fillStyle = print;
-  leafIcon(ctx, x0 + 22, y, 42);
-  y += 64;
+  // Instructions for use
+  y += 80;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = map ? RM.gold : COLOR.goldSoft;
   spaced(ctx, 2);
-  ctx.font = wide(600, 20);
-  ctx.fillText('MADE WITH', x0, y);
-  ctx.fillText('FINEST INGREDIENTS', x0, y + 28);
-  y += 120;
-  ctx.font = wide(600, 22);
-  ctx.fillText(`STORE AT ${POUCH.storage}`, x0, y);
-  y += 60;
-  ctx.fillText(`NET QUANTITY: ${POUCH.size}`, x0, y);
+  ctx.font = wide(700, 22);
+  ctx.fillText('INSTRUCTIONS FOR USE', x0, y);
   spaced(ctx, 0);
+  ctx.fillStyle = print;
+  ctx.strokeStyle = print;
+  ctx.lineWidth = 2;
+  ['Add water to a shaker.', 'Add one serving.', `Shake for ${SERVING.shake}.`].forEach((step, i) => {
+    y += 46;
+    ctx.beginPath();
+    ctx.arc(x0 + 14, y - 8, 15, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.textAlign = 'center';
+    ctx.font = wide(600, 17, 'normal');
+    ctx.fillText(String(i + 1), x0 + 14, y - 2);
+    ctx.textAlign = 'left';
+    ctx.font = wide(400, 23, 'normal');
+    ctx.fillText(step, x0 + 44, y);
+  });
+  y += 46;
+  ctx.font = wide(400, 23, 'normal');
+  ctx.fillText('Best served chilled.', x0, y);
 
   // Batch panel (cream, where a barcode would go once there is a real one)
   y += 70;

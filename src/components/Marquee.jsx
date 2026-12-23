@@ -1,7 +1,16 @@
-import { BATCH, INGREDIENTS, POUCH } from '../config';
+import { BATCH, PRODUCT, SERVING } from '../config';
 
-// A slow ticker of what's in the pouch, printed in gold on chocolate.
-const words = ['Milk', 'Cream', 'Real cocoa', 'Chocolate', 'Vanilla extract', POUCH.size, `Batch No. ${BATCH}`, `${INGREDIENTS.length} ingredients`];
+// A slow ticker of what a serving gives you, printed in gold on chocolate.
+const words = [
+  PRODUCT,
+  SERVING.kcal,
+  `${SERVING.protein} protein`,
+  `${SERVING.fibre} fibre`,
+  `${SERVING.micros} vitamins & minerals`,
+  'No added sugar',
+  `Shake ${SERVING.shake}`,
+  `Batch No. ${BATCH}`,
+];
 
 export default function Marquee() {
   const row = (hidden) => (

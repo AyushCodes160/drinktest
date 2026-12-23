@@ -9,9 +9,9 @@ function Name({ ing }) {
   return (
     <span className="font-wide flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-semibold tracking-[0.08em] uppercase">
       {ing.name}
-      {ing.code && (
-        <span className="rounded-[3px] border border-ink/25 px-1.5 py-0.5 font-mono text-[11px] tracking-normal normal-case">
-          {ing.code}
+      {ing.role && (
+        <span className="rounded-[3px] border border-ink/25 px-1.5 py-0.5 font-mono text-[11px] font-normal tracking-normal normal-case text-ink/70">
+          {ing.role}
         </span>
       )}
     </span>
@@ -21,8 +21,8 @@ function Name({ ing }) {
 const num = (i) => String(i + 1).padStart(2, '0');
 
 export default function Ingredients() {
-  // Phones get an accordion (nine notes stacked open are a very long scroll); from sm up
-  // every note is shown, as on the back of the pouch.
+  // Phones get an accordion (every note stacked open is a very long scroll); from sm up
+  // every note is shown.
   const phone = useMediaQuery('(max-width: 639px)');
   const [open, setOpen] = useState(0);
 
@@ -37,8 +37,8 @@ export default function Ingredients() {
           <SectionHeading
             number="03"
             eyebrow="Nothing to hide"
-            title={['Nine ingredients.', 'Every one', 'explained.']}
-            subtitle="This is the full list from the back of the pouch, in the same order. If a word looks like chemistry, we tell you what it is."
+            title={['What goes in.', 'Every word', 'explained.']}
+            subtitle="Protein, oats, fibre, fats, two plant sweeteners, salt, and 27 vitamins and minerals. If a word looks like chemistry, we tell you what it is."
           />
 
           <Rise className="panel mt-10 rounded-[4px] px-4 py-1 sm:mt-12 sm:px-8 sm:py-2">
@@ -88,6 +88,10 @@ export default function Ingredients() {
             </ol>
           </Rise>
           {phone && <p className="mt-3 text-xs text-ink/55">Tap any ingredient to read what it does.</p>}
+          <p className="mt-4 max-w-xl text-xs leading-relaxed text-ink/55">
+            Grouped by what each one does. The full declaration, in label order and with allergen information, is printed on
+            the final pouch.
+          </p>
         </div>
       </div>
     </section>

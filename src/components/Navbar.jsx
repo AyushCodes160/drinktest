@@ -98,10 +98,10 @@ export default function Navbar() {
         >
           <Logo />
 
-          <ul className="hidden items-center gap-9 md:flex">
+          <ul className="hidden items-center gap-6 md:flex lg:gap-9">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
-                <a href={l.href} className="caps relative text-[11.5px] text-ink/75 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100">
+                <a href={l.href} className="caps relative whitespace-nowrap text-[11.5px] text-ink/75 transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100">
                   {l.label}
                 </a>
               </li>

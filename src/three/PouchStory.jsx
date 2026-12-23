@@ -119,7 +119,7 @@ function GroundShadow({ y }) {
 // the brand around the edge), so the product sits on something instead of floating in a gap.
 // It lives in the scene, not the page, because the page is layered above the canvas.
 const MARK = 1024;
-const MARK_TEXT = 'SIMPLYNOGH · PREMIUM ICE CREAM · BATCH NO. 001 · ';
+const MARK_TEXT = 'SIMPLYNOGH · THE COMPLETE MEAL · BATCH NO. 001 · ';
 function drawMark(ctx) {
   const c = MARK / 2;
   ctx.clearRect(0, 0, MARK, MARK);

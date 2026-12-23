@@ -1,20 +1,20 @@
 import { useRef, useState } from 'react';
 import SectionHeading from './SectionHeading';
 import { Rise } from './ui/Reveal';
-import { BRAND, POUCH } from '../config';
+import { BRAND, SERVING } from '../config';
 
 const points = [
   {
-    title: 'Made to be finished',
-    text: `${POUCH.size} is one proper serving. No half-tub sulking in the freezer, no lid to lose, no "just one more spoon".`,
+    title: 'Ready in thirty seconds',
+    text: `Water in the shaker, a serving in, shake for ${SERVING.shake}. Best served chilled. Nothing to cook.`,
   },
   {
-    title: 'Dense, not airy',
-    text: 'Milk, cream and milk solids carry the chocolate, so every spoon tastes of something.',
+    title: 'The whole plate',
+    text: `${SERVING.kcal}, with ${SERVING.protein} of protein, 38 g of carbohydrate, ${SERVING.fibre} of fibre and 13 g of fat, 1.2 g of it omega-3.`,
   },
   {
-    title: 'Pocket-sized',
-    text: 'A slim pouch for the freezer door, a cooler bag, or your hand on the walk home.',
+    title: 'Sweet, not sugary',
+    text: `Stevia and monk fruit do the sweetening, so there's no added sugar and under 1 g of sugar in a serving.`,
   },
 ];
 
@@ -50,9 +50,9 @@ export default function Enough() {
         <div className="lg:w-[58%]">
           <SectionHeading
             number="02"
-            eyebrow="Why “enough”"
-            title={['A treat should', 'end before', 'you want it to.']}
-            subtitle={`Tubs turn dessert into a negotiation. ${BRAND} comes as one ${POUCH.size} pouch: rich enough that you finish it happy, small enough that you finish it.`}
+            eyebrow="Why it works"
+            title={['A full meal', 'in thirty', 'seconds.']}
+            subtitle={`Some days lunch is whatever's nearest. ${BRAND} is the complete meal in a pouch: protein, carbohydrate, fat, fibre and ${SERVING.micros} vitamins and minerals in one serving.`}
           />
 
           {/* Phones: a swipe rail of stamps (the next one peeks in from the right).
@@ -60,7 +60,7 @@ export default function Enough() {
           <ol
             ref={rail}
             onScroll={onRailScroll}
-            aria-label="Why one pouch is enough"
+            aria-label="Why it works"
             className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pt-2 pb-6 sm:mx-0 sm:mt-14 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:p-0"
           >
             {points.map((p, i) => (

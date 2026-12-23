@@ -3,7 +3,7 @@ import { ArrowDown } from 'lucide-react';
 import Button from './ui/Button';
 import Seal from './ui/Seal';
 import { RevealLines } from './ui/Reveal';
-import { BATCH, INGREDIENTS, POUCH } from '../config';
+import { BATCH, PRODUCT, SERVING } from '../config';
 
 const EASE = [0.22, 1, 0.36, 1];
 const fadeUp = {
@@ -12,9 +12,9 @@ const fadeUp = {
 };
 
 const facts = [
-  { value: POUCH.size.replace(' ', '\u00a0'), label: 'One pouch, one serve' },
-  { value: String(INGREDIENTS.length), label: 'Ingredients, all explained' },
-  { value: POUCH.storage.replace(' ', '\u00a0'), label: 'Freezer cold' },
+  { value: SERVING.kcal.split(' ')[0], label: 'Kcal per serving' },
+  { value: SERVING.protein.replace(' ', '\u00a0'), label: 'Protein' },
+  { value: String(SERVING.micros), label: 'Vitamins & minerals' },
 ];
 
 export default function Hero() {
@@ -24,15 +24,15 @@ export default function Hero() {
         <div className="text-legible relative z-10 text-center lg:text-left">
           <motion.p variants={fadeUp} initial="hidden" animate="show" custom={0} className="flex items-baseline justify-center gap-3 text-xs lg:justify-start">
             <span className="font-mono text-base whitespace-nowrap text-stamp">No. {BATCH}</span>
-            <span className="caps whitespace-nowrap text-muted">Premium <span className="hidden sm:inline">chocolate </span>ice cream</span>
+            <span className="caps whitespace-nowrap text-muted">{PRODUCT}</span>
           </motion.p>
 
           <RevealLines
             as="h1"
             inView={false}
             delay={0.15}
-            lines={['Ice cream,', 'simply', 'enough.']}
-            // Phones: sized to the screen so "Ice cream," always holds one line, even at 320px.
+            lines={['One meal,', 'simply', 'enough.']}
+            // Phones: sized to the screen so "One meal," always holds one line, even at 320px.
             className="font-wide mt-4 text-[clamp(2.1rem,11vw,2.9rem)] leading-[0.95] font-medium uppercase sm:mt-5 sm:text-[4.4rem] lg:text-[4.3rem] xl:text-[4.9rem]"
           />
 
@@ -41,8 +41,8 @@ export default function Hero() {
           <div aria-hidden="true" data-stage className="h-[40svh] lg:hidden" />
 
           <motion.p variants={fadeUp} initial="hidden" animate="show" custom={2} className="mx-auto mt-2 max-w-[31rem] text-base leading-relaxed text-pretty text-muted sm:text-lg lg:mx-0 lg:mt-7">
-            Rich chocolate ice cream made with milk, cream and real cocoa, in one {POUCH.size} pouch. Enough to be a
-            proper treat. Never so much that it stops being one.
+            A complete meal in a pouch: {SERVING.protein} of protein, {SERVING.fibre} of fibre and {SERVING.micros} vitamins and
+            minerals, with no added sugar. Add water, shake for {SERVING.shake}, and get on with your day.
           </motion.p>
 
           <motion.div variants={fadeUp} initial="hidden" animate="show" custom={3} className="mt-7 flex flex-col items-center gap-1 sm:mt-9 sm:flex-row sm:justify-center sm:gap-3 lg:justify-start">
@@ -60,7 +60,7 @@ export default function Hero() {
             {facts.map((f) => (
               <div key={f.label} className="flex flex-col-reverse justify-end border-r border-line px-3 py-4 text-left last:border-r-0 first:pl-0">
                 <dt className="mt-1 text-[11px] leading-snug text-muted">{f.label}</dt>
-                <dd className="font-wide text-2xl font-medium uppercase tabular-nums sm:text-[1.7rem]">{f.value}</dd>
+                <dd className="font-wide text-2xl font-medium tabular-nums sm:text-[1.7rem]">{f.value}</dd>
               </div>
             ))}
           </motion.dl>

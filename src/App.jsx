@@ -7,6 +7,7 @@ import Hero from './components/Hero';
 import Marquee from './components/Marquee';
 import Enough from './components/Enough';
 import Ingredients from './components/Ingredients';
+import Nutrition from './components/Nutrition';
 import Bear from './components/Bear';
 import Reviews from './components/Reviews';
 import FinalCTA from './components/FinalCTA';
@@ -35,6 +36,7 @@ export default function App() {
         <Marquee />
         <Enough />
         <Ingredients />
+        <Nutrition />
         <Bear />
         {SHOW_REVIEWS && <Reviews />}
         <FinalCTA />

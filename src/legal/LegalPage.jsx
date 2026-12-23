@@ -150,8 +150,9 @@ function Terms() {
       <p>
         {BRAND} is a food product, not a medicine, and is not intended to diagnose, treat or prevent any disease. Check
         the ingredients if you have allergies, and ask a doctor before use if you are pregnant, breastfeeding or have a
-        medical condition. It contains milk. The ingredient list on this site describes the launch recipe; the label on the pouch
-        is the final reference.
+        medical condition. It is meant as a convenient meal, not as your only source of food. The ingredients and nutrition
+        shown on this site describe the launch formula; the label on the pouch, including its allergen information, is the
+        final reference.
       </p>
 
       <h2>Liability</h2>
